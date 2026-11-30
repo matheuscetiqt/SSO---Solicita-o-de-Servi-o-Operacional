@@ -1346,18 +1346,9 @@ criarGrafico(
             "Alunos"
         );
 
-        // 6. Distribuição por estado - Top 10
-        const estados = Object.entries(agrupar("ESTADO"))
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 10);
-
-        criarGrafico(
-            "graficoEstados",
-            "bar",
-            estados.map(item => item[0]),
-            estados.map(item => item[1]),
-            "Alunos"
-        );
+        // 6. Distribuição geográfica por estado
+const estados = agrupar("ESTADO");
+await renderizarMapaEstados(estados);
 
         // Exibir dashboard
         dashboard.hidden = false;
