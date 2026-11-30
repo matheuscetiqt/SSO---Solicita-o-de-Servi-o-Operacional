@@ -337,10 +337,57 @@
                 <canvas id="graficoPeriodos"></canvas>
             </div>
 
-            <div class="dashboard-grafico-card">
-                <h3>Perfil demográfico</h3>
-                <canvas id="graficoSexo"></canvas>
+
+<div class="dashboard-grafico-card perfil-demografico-card">
+
+    <h3>Perfil demográfico</h3>
+
+    <div class="perfil-demografico-layout">
+
+        <!-- GRÁFICO DE ROSCA -->
+        <div class="perfil-demografico-grafico">
+            <canvas id="graficoSexo"></canvas>
+        </div>
+
+        <!-- INDICADORES POR SEXO -->
+        <div class="perfil-demografico-indicadores">
+
+            <!-- MASCULINO -->
+            <div class="perfil-sexo-item masculino">
+
+                <div class="perfil-sexo-icone">
+                    <i class="fa-solid fa-person"></i>
+                </div>
+
+                <div class="perfil-sexo-info">
+                    <span>Masculino</span>
+                    <strong id="totalMasculino">0</strong>
+                    <small>Alunos</small>
+                </div>
+
             </div>
+
+            <!-- FEMININO -->
+            <div class="perfil-sexo-item feminino">
+
+                <div class="perfil-sexo-icone">
+                    <i class="fa-solid fa-person-dress"></i>
+                </div>
+
+                <div class="perfil-sexo-info">
+                    <span>Feminino</span>
+                    <strong id="totalFeminino">0</strong>
+                    <small>Alunas</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
             <div class="dashboard-grafico-card">
                 <h3>Distribuição por faixa etária</h3>
