@@ -864,6 +864,34 @@ plugins: [{
 
         });
 
+        
+// TOTAL DE ALUNOS NO CENTRO DA ROSCA
+const centro = meta.data[0].getProps(["x", "y"], true);
+
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+
+// Número total
+ctx.font = "bold 21px Poppins";
+ctx.fillStyle = "#123b5d";
+
+ctx.fillText(
+    total.toLocaleString("pt-BR"),
+    centro.x,
+    centro.y - 6
+);
+
+// Identificação abaixo do número
+ctx.font = "9px Poppins";
+ctx.fillStyle = "#64748b";
+
+ctx.fillText(
+    "ALUNOS",
+    centro.x,
+    centro.y + 14
+);
+
+
         ctx.restore();
     }
 }],
