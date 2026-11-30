@@ -6159,3 +6159,97 @@ label[for="filtroMes"] {
         font-size: 20px;
     }
 }
+
+/* ==========================================
+   MAPA GEOGRÁFICO - BASE DE ALUNOS
+========================================== */
+
+.mapa-estados-card {
+    grid-column: 1 / -1;
+    height: 580px;
+    min-height: 580px;
+    padding: 24px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.mapa-estados-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.mapa-estados-cabecalho h3 {
+    margin-bottom: 5px;
+    color: #003B71;
+    font-size: 17px;
+}
+
+.mapa-estados-cabecalho p {
+    color: #718096;
+    font-size: 12px;
+    margin: 0;
+}
+
+.mapa-estados-cabecalho > i {
+    font-size: 25px;
+    color: #1769aa;
+    background: #eaf4fc;
+    padding: 13px;
+    border-radius: 12px;
+}
+
+#mapaBrasil {
+    width: 100%;
+    height: 440px;
+    border-radius: 14px;
+    background: #f0f5fa;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.mapa-estados-legenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.mapa-legenda-cores {
+    width: 150px;
+    height: 9px;
+    border-radius: 20px;
+    background: linear-gradient(
+        to right,
+        #dcecf8,
+        #91bce0,
+        #1769aa,
+        #003B71
+    );
+}
+
+@media (max-width: 700px) {
+    .mapa-estados-card {
+        height: 480px;
+        min-height: 480px;
+        padding: 15px;
+    }
+
+    #mapaBrasil {
+        height: 340px;
+    }
+
+    .mapa-estados-legenda {
+        gap: 6px;
+        font-size: 9px;
+    }
+
+    .mapa-legenda-cores {
+        width: 90px;
+    }
+}
+
