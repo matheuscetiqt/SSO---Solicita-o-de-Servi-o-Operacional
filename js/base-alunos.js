@@ -641,6 +641,208 @@ if (btnImportar) {
 
 let graficosDashboard = {};
 
+
+// ==========================================
+// MAPA INTERATIVO DO BRASIL
+// ==========================================
+
+let mapaEstados = null;
+let camadaEstados = null;
+
+async function renderizarMapaEstados(dadosEstados) {
+
+    const elemento = document.getElementById("mapaBrasil");
+
+    if (!elemento || !window.L) {
+        console.error("Elemento do mapa ou Leaflet não encontrado.");
+        return;
+    }
+
+    const urlGeoJSON =
+        "https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/estados.geojson";
+
+    try {
+
+        const resposta = await fetch(urlGeoJSON);
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar os estados brasileiros.");
+        }
+
+        const geojson = await resposta.json();
+
+        // Converter siglas e nomes para facilitar a identificação
+        const nomesEstados = {
+            AC: "ACRE",
+            AL: "ALAGOAS",
+            AP: "AMAPA",
+            AM: "AMAZONAS",
+            BA: "BAHIA",
+            CE: "CEARA",
+            DF: "DISTRITO FEDERAL",
+            ES: "ESPIRITO SANTO",
+            GO: "GOIAS",
+            MA: "MARANHAO",
+            MT: "MATO GROSSO",
+            MS: "MATO GROSSO DO SUL",
+            MG: "MINAS GERAIS",
+            PA: "PARA",
+            PB: "PARAIBA",
+            PR: "PARANA",
+            PE: "PERNAMBUCO",
+            PI: "PIAUI",
+            RJ: "RIO DE JANEIRO",
+            RN: "RIO GRANDE DO NORTE",
+            RS: "RIO GRANDE DO SUL",
+            RO: "RONDONIA",
+            RR: "RORAIMA",
+            SC: "SANTA CATARINA",
+            SP: "SAO PAULO",
+            SE: "SERGIPE",
+            TO: "TOCANTINS"
+        };
+
+        const normalizar = valor =>
+            String(valor || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim()
+                .toUpperCase();
+
+        // Associar quantidade de alunos a cada UF
+        const totaisPorEstado = {};
+
+        Object.entries(dadosEstados).forEach(([estado, quantidade]) => {
+
+            const chave = normalizar(estado);
+
+            const sigla = Object.keys(nomesEstados).find(uf =>
+                uf === chave || nomesEstados[uf] === chave
+            );
+
+            if (sigla) {
+                totaisPorEstado[sigla] =
+                    (totaisPorEstado[sigla] || 0) + quantidade;
+            }
+
+        });
+
+        const maiorTotal = Math.max(
+            1,
+            ...Object.values(totaisPorEstado)
+        );
+
+        // Intensidade de azul conforme quantidade de alunos
+        function corPorQuantidade(valor) {
+
+            const intensidade = valor / maiorTotal;
+
+            if (valor === 0) return "#E8F1F8";
+            if (intensidade <= 0.20) return "#C5DDF0";
+            if (intensidade <= 0.40) return "#91BCE0";
+            if (intensidade <= 0.60) return "#5597C9";
+            if (intensidade <= 0.80) return "#1769AA";
+
+            return "#003B71";
+        }
+
+        // Criar mapa apenas uma vez
+        if (!mapaEstados) {
+
+            mapaEstados = L.map("mapaBrasil", {
+                zoomControl: false,
+                scrollWheelZoom: false,
+                dragging: true,
+                doubleClickZoom: false,
+                attributionControl: true
+            });
+
+            L.control.zoom({
+                position: "bottomright"
+            }).addTo(mapaEstados);
+
+        }
+
+        // Remover camada anterior ao atualizar os dados
+        if (camadaEstados) {
+            mapaEstados.removeLayer(camadaEstados);
+        }
+
+        camadaEstados = L.geoJSON(geojson, {
+
+            style: function(feature) {
+
+                const propriedades = feature.properties || {};
+
+                const uf = normalizar(propriedades.sigla);
+                const total = totaisPorEstado[uf] || 0;
+
+                return {
+                    fillColor: corPorQuantidade(total),
+                    weight: 1.5,
+                    opacity: 1,
+                    color: "#FFFFFF",
+                    fillOpacity: 1
+                };
+
+            },
+
+            onEachFeature: function(feature, layer) {
+
+                const propriedades = feature.properties || {};
+
+                const uf = normalizar(propriedades.sigla);
+                const nome = propriedades.nome || nomesEstados[uf] || uf;
+                const total = totaisPorEstado[uf] || 0;
+
+                layer.bindTooltip(
+                    `<strong>${nome}</strong><br>
+                    ${total.toLocaleString("pt-BR")} alunos`,
+                    {
+                        sticky: true,
+                        direction: "top",
+                        className: "tooltip-mapa-senai"
+                    }
+                );
+
+                layer.on({
+
+                    mouseover: function(evento) {
+                        evento.target.setStyle({
+                            weight: 3,
+                            color: "#F5A623",
+                            fillOpacity: 1
+                        });
+                    },
+
+                    mouseout: function() {
+                        camadaEstados.resetStyle(layer);
+                    }
+
+                });
+
+            }
+
+        }).addTo(mapaEstados);
+
+        mapaEstados.fitBounds(camadaEstados.getBounds(), {
+            padding: [20, 20]
+        });
+
+        setTimeout(() => mapaEstados.invalidateSize(), 200);
+
+    } catch (erro) {
+
+        console.error("Erro ao renderizar mapa:", erro);
+
+        elemento.innerHTML =
+            '<p style="padding:30px;color:#64748b;text-align:center;">Não foi possível carregar o mapa. Verifique sua conexão.</p>';
+
+    }
+
+}
+
+
 async function carregarDashboard() {
 
     const dashboard = document.getElementById("dashboardAlunos");
