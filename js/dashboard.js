@@ -1700,6 +1700,21 @@ ${
 
                 </div>
 
+                
+<div
+    class="detalhe-grupo"
+    style="grid-column: 1 / 3;"
+>
+
+    <span>Observações</span>
+
+    <strong style="white-space: pre-wrap;">
+        ${dados.observacoesPedidoVenda || "-"}
+    </strong>
+
+</div>
+
+
             `
 
             : ""
