@@ -16,6 +16,12 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
+    <!-- MAPA INTERATIVO -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
     <!-- Biblioteca para leitura de Excel -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
@@ -394,10 +400,25 @@
                 <canvas id="graficoIdade"></canvas>
             </div>
 
-            <div class="dashboard-grafico-card">
-                <h3>Distribuição por estado</h3>
-                <canvas id="graficoEstados"></canvas>
-            </div>
+            <div class="dashboard-grafico-card mapa-estados-card">
+
+    <div class="mapa-estados-cabecalho">
+        <div>
+            <h3>Distribuição geográfica dos alunos</h3>
+            <p>Concentração de alunos por unidade federativa</p>
+        </div>
+        <i class="fa-solid fa-map-location-dot"></i>
+    </div>
+
+    <div id="mapaBrasil"></div>
+
+    <div class="mapa-estados-legenda">
+        <span>Menor concentração</span>
+        <div class="mapa-legenda-cores"></div>
+        <span>Maior concentração</span>
+    </div>
+
+</div>
 
         </div>
 
@@ -515,6 +536,10 @@
     </main>
 
 </div>
+
+    <!-- BIBLIOTECA DO MAPA -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 
 <script type="module" src="js/base-alunos.js"></script>
 
