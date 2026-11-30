@@ -841,7 +841,10 @@ if (chart.canvas.id === "graficoPeriodos") {
     return;
 }
         // PERCENTUAIS DO GRÁFICO DE SITUAÇÃO ACADÊMICA
-        if (chart.canvas.id !== "graficoSituacao") return;
+       if (
+    chart.canvas.id !== "graficoSituacao" &&
+    chart.canvas.id !== "graficoSexo"
+) return;
 
         const dataset = chart.data.datasets[0];
         const meta = chart.getDatasetMeta(0);
