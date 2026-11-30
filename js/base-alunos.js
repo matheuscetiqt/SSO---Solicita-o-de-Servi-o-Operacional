@@ -840,6 +840,39 @@ if (chart.canvas.id === "graficoPeriodos") {
     ctx.restore();
     return;
 }
+
+        
+// VALORES ACIMA DAS COLUNAS - FAIXA ETÁRIA
+if (chart.canvas.id === "graficoIdade") {
+
+    const dataset = chart.data.datasets[0];
+    const meta = chart.getDatasetMeta(0);
+
+    ctx.save();
+
+    ctx.font = "bold 11px Poppins";
+    ctx.fillStyle = "#123b5d";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+
+    meta.data.forEach((coluna, index) => {
+
+        const valor = Number(dataset.data[index] || 0);
+
+        const posicao = coluna.getProps(["x", "y"], true);
+
+        ctx.fillText(
+            valor.toLocaleString("pt-BR"),
+            posicao.x,
+            posicao.y - 7
+        );
+
+    });
+
+    ctx.restore();
+    return;
+}
+
         // PERCENTUAIS DO GRÁFICO DE SITUAÇÃO ACADÊMICA
        if (
     chart.canvas.id !== "graficoSituacao" &&
