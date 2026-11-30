@@ -1050,16 +1050,30 @@ ctx.fillText(
             "Registros"
         );
 
-        // 4. Distribuição por sexo
-        const sexos = agrupar("SEXO");
+        
+// 4. Distribuição por sexo
+const sexos = agrupar("SEXO");
 
-        criarGrafico(
-            "graficoSexo",
-            "doughnut",
-            Object.keys(sexos),
-            Object.values(sexos),
-            "Alunos"
-        );
+// Quantidade de alunos por sexo
+const totalMasculino = Number(sexos["M"] || 0);
+const totalFeminino = Number(sexos["F"] || 0);
+
+// Atualizar indicadores na tela
+document.getElementById("totalMasculino").textContent =
+    totalMasculino.toLocaleString("pt-BR");
+
+document.getElementById("totalFeminino").textContent =
+    totalFeminino.toLocaleString("pt-BR");
+
+// Criar gráfico de rosca
+criarGrafico(
+    "graficoSexo",
+    "doughnut",
+    Object.keys(sexos),
+    Object.values(sexos),
+    "Alunos"
+);
+
 
         // 5. Faixa etária
         const faixas = {
