@@ -770,70 +770,104 @@ function criarGrafico(id, tipo, labels, valores, titulo) {
             }]
         },
 
-                plugins: [{
-            id: "percentuaisSituacao",
+     
+plugins: [{
+    id: "rotulosGraficos",
 
-            afterDatasetsDraw(chart) {
+    afterDatasetsDraw(chart) {
 
-                // Aplicar somente ao gráfico de situação acadêmica
-                if (chart.canvas.id !== "graficoSituacao") return;
+        const ctx = chart.ctx;
 
-                const ctx = chart.ctx;
-                const dataset = chart.data.datasets[0];
-                const meta = chart.getDatasetMeta(0);
+        // VALORES AO LADO DAS BARRAS - ALUNOS POR CURSO
+        if (chart.canvas.id === "graficoCursos") {
 
-                const total = dataset.data.reduce(
-                    (soma, valor) => soma + Number(valor || 0),
-                    0
+            const dataset = chart.data.datasets[0];
+            const meta = chart.getDatasetMeta(0);
+
+            ctx.save();
+
+            ctx.font = "bold 11px Poppins";
+            ctx.fillStyle = "#123b5d";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+
+            meta.data.forEach((barra, index) => {
+
+                const valor = Number(dataset.data[index] || 0);
+
+                const posicao = barra.getProps(["x", "y"], true);
+
+                ctx.fillText(
+                    valor.toLocaleString("pt-BR"),
+                    posicao.x + 8,
+                    posicao.y
                 );
 
-                if (!total) return;
+            });
 
-                ctx.save();
+            ctx.restore();
+            return;
+        }
 
-                ctx.font = "bold 12px Poppins";
-                ctx.fillStyle = "#ffffff";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
+        // PERCENTUAIS DO GRÁFICO DE SITUAÇÃO ACADÊMICA
+        if (chart.canvas.id !== "graficoSituacao") return;
 
-                meta.data.forEach((arco, index) => {
+        const dataset = chart.data.datasets[0];
+        const meta = chart.getDatasetMeta(0);
 
-                    const valor = Number(dataset.data[index] || 0);
-                    const percentual = (valor / total) * 100;
+        const total = dataset.data.reduce(
+            (soma, valor) => soma + Number(valor || 0),
+            0
+        );
 
-                    // Não exibir rótulos em fatias muito pequenas
-                    if (percentual < 4.5) return;
+        if (!total) return;
 
-                    const propriedades = arco.getProps([
-                        "x",
-                        "y",
-                        "startAngle",
-                        "endAngle",
-                        "innerRadius",
-                        "outerRadius"
-                    ], true);
+        ctx.save();
 
-                    const angulo = (
-                        propriedades.startAngle +
-                        propriedades.endAngle
-                    ) / 2;
+        ctx.font = "bold 12px Poppins";
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
 
-                    const raio = (
-                        propriedades.innerRadius +
-                        propriedades.outerRadius
-                    ) / 2;
+        meta.data.forEach((arco, index) => {
 
-                    const x = propriedades.x + Math.cos(angulo) * raio;
-                    const y = propriedades.y + Math.sin(angulo) * raio;
+            const valor = Number(dataset.data[index] || 0);
+            const percentual = (valor / total) * 100;
 
-                    const texto = `${percentual.toFixed(1).replace(".", ",")}%`;
+            if (percentual < 4.5) return;
 
-                    ctx.fillText(texto, x, y);
-                });
+            const propriedades = arco.getProps([
+                "x",
+                "y",
+                "startAngle",
+                "endAngle",
+                "innerRadius",
+                "outerRadius"
+            ], true);
 
-                ctx.restore();
-            }
-        }],
+            const angulo = (
+                propriedades.startAngle +
+                propriedades.endAngle
+            ) / 2;
+
+            const raio = (
+                propriedades.innerRadius +
+                propriedades.outerRadius
+            ) / 2;
+
+            const x = propriedades.x + Math.cos(angulo) * raio;
+            const y = propriedades.y + Math.sin(angulo) * raio;
+
+            const texto = `${percentual.toFixed(1).replace(".", ",")}%`;
+
+            ctx.fillText(texto, x, y);
+
+        });
+
+        ctx.restore();
+    }
+}],
+
 
         options: {
 
@@ -841,6 +875,12 @@ function criarGrafico(id, tipo, labels, valores, titulo) {
 
             responsive: true,
             maintainAspectRatio: false,
+
+            layout: {
+    padding: {
+        right: graficoCursos ? 40 : 0
+    }
+},
 
             plugins: {
 
