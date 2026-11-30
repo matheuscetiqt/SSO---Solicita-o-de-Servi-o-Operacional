@@ -6038,3 +6038,124 @@ label[for="filtroMes"] {
         font-size: 21px;
     }
 }
+
+/* ========================================
+   PERFIL DEMOGRÁFICO
+======================================== */
+
+.perfil-demografico-card .perfil-demografico-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    min-height: 230px;
+}
+
+.perfil-demografico-grafico {
+    width: 55%;
+    height: 230px;
+    position: relative;
+}
+
+.perfil-demografico-indicadores {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.perfil-sexo-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.perfil-sexo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
+}
+
+.perfil-sexo-icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.perfil-sexo-item.masculino .perfil-sexo-icone {
+    color: #159ed0;
+    background: #e3f5fc;
+}
+
+.perfil-sexo-item.feminino .perfil-sexo-icone {
+    color: #e6007e;
+    background: #fde7f2;
+}
+
+.perfil-sexo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.perfil-sexo-info span {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.perfil-sexo-info strong {
+    font-size: 25px;
+    font-weight: 700;
+    color: #123b5d;
+    line-height: 1.2;
+}
+
+.perfil-sexo-info small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .perfil-demografico-card .perfil-demografico-layout {
+        flex-direction: column;
+    }
+
+    .perfil-demografico-grafico,
+    .perfil-demografico-indicadores {
+        width: 100%;
+    }
+
+    .perfil-demografico-grafico {
+        height: 220px;
+    }
+
+    .perfil-demografico-indicadores {
+        flex-direction: row;
+    }
+
+    .perfil-sexo-item {
+        flex: 1;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .perfil-sexo-icone {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .perfil-sexo-info strong {
+        font-size: 20px;
+    }
+}
