@@ -805,6 +805,24 @@ async function renderizarMapaEstados(dadosEstados) {
                     }
                 );
 
+                // Mostrar quantidade de alunos dentro de cada estado
+const centro = layer.getBounds().getCenter();
+
+L.marker(centro, {
+    interactive: false,
+    icon: L.divIcon({
+        className: "marcador-numero-estado",
+        html: `
+            <div class="numero-estado">
+                <strong>${uf}</strong>
+                <span>${total.toLocaleString("pt-BR")}</span>
+            </div>
+        `,
+        iconSize: [55, 35],
+        iconAnchor: [27, 17]
+    })
+}).addTo(mapaEstados);
+
                 layer.on({
 
                     mouseover: function(evento) {
