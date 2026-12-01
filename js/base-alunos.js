@@ -988,21 +988,6 @@ layer.on({
         );
     }
 });
-
-    click: function() {
-        alternarFiltroInterativoAlunos("estado", uf);
-        atualizarGraficosFiltrados();
-
-        const alunosFiltrados = obterAlunosFiltrados();
-
-        console.log("Estado selecionado:", uf);
-        console.log(
-            "Total de alunos após o filtro:",
-            alunosFiltrados.length
-        );
-    }
-});
-
             }
 
         }).addTo(mapaEstados);
