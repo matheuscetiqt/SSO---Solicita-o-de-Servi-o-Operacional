@@ -1351,6 +1351,8 @@ onClick: function(evento, elementos, grafico) {
     alternarFiltroInterativoAlunos("curso", valor);
 } else if (idGrafico === "graficoPeriodos") {
     alternarFiltroInterativoAlunos("periodo", valor);
+} else if (idGrafico === "graficoSexo") {
+    alternarFiltroInterativoAlunos("sexo", valor);
 } else {
     return;
 }
