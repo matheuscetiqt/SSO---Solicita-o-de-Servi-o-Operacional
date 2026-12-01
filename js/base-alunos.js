@@ -962,21 +962,32 @@ async function renderizarMapaEstados(dadosEstados) {
                     }
                 );
 
-                layer.on({
+layer.on({
+    mouseover: function(evento) {
+        evento.target.setStyle({
+            weight: 3,
+            color: "#F5A623",
+            fillOpacity: 1
+        });
+    },
 
-                    mouseover: function(evento) {
-                        evento.target.setStyle({
-                            weight: 3,
-                            color: "#F5A623",
-                            fillOpacity: 1
-                        });
-                    },
+    mouseout: function() {
+        camadaEstados.resetStyle(layer);
+    },
 
-                    mouseout: function() {
-                        camadaEstados.resetStyle(layer);
-                    }
+    click: function() {
+        alternarFiltroInterativoAlunos("estado", uf);
+        atualizarGraficosFiltrados();
 
-                });
+        const alunosFiltrados = obterAlunosFiltrados();
+
+        console.log("Estado selecionado:", uf);
+        console.log(
+            "Total de alunos após o filtro:",
+            alunosFiltrados.length
+        );
+    }
+});
 
             }
 
