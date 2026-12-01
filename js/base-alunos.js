@@ -826,8 +826,10 @@ async function renderizarMapaEstados(dadosEstados) {
         }).addTo(mapaEstados);
 
         mapaEstados.fitBounds(camadaEstados.getBounds(), {
-            padding: [20, 20]
-        });
+    padding: [0, 0]
+});
+
+mapaEstados.setZoom(mapaEstados.getZoom() + 0.5);
 
         setTimeout(() => mapaEstados.invalidateSize(), 200);
 
