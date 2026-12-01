@@ -1355,6 +1355,7 @@ ctx.fillText(
         "situacao",
         situacao
     );
+      atualizarGraficosFiltrados();          
 
     const alunosFiltrados = obterAlunosFiltrados();
 
@@ -1449,18 +1450,31 @@ onHover: function(evento, elementos, grafico) {
 
         // ATUALIZAR TODOS OS GRÁFICOS COM A BASE FILTRADA
 
+
 function atualizarGraficosFiltrados() {
 
-    const alunos = obterAlunosFiltrados();
+    const alunosFiltrados = obterAlunosFiltrados();
 
     console.log(
         "Atualizando gráficos com",
-        alunos.length,
+        alunosFiltrados.length,
         "alunos."
     );
 
-    // Os gráficos serão conectados nesta função
-    // nas próximas etapas.
+    // 1. Atualizar alunos por curso - Top 10
+    const cursos = Object.entries(
+        agrupar("CURSO", alunosFiltrados)
+    )
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10);
+
+    criarGrafico(
+        "graficoCursos",
+        "bar",
+        cursos.map(item => item[0]),
+        cursos.map(item => item[1]),
+        "Alunos"
+    );
 }
 
         // 1. Alunos por curso - Top 10
