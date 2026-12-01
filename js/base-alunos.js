@@ -654,6 +654,87 @@ let filtrosInterativosAlunos = {
     estado: null
 };
 
+
+// IDENTIFICAR A FAIXA ETÁRIA DO ALUNO
+
+function identificarFaixaEtaria(aluno) {
+
+    const idade = Number(aluno.IDADE);
+
+    if (!Number.isFinite(idade) || idade <= 0) {
+        return "Sem informação";
+    }
+
+    if (idade <= 20) return "Até 20 anos";
+    if (idade <= 30) return "21 a 30 anos";
+    if (idade <= 40) return "31 a 40 anos";
+    if (idade <= 50) return "41 a 50 anos";
+
+    return "Acima de 50 anos";
+}
+
+
+// OBTER ALUNOS RESPEITANDO OS FILTROS ATIVOS
+
+function obterAlunosFiltrados() {
+
+    return alunosDashboard.filter(aluno => {
+
+        const filtros = filtrosInterativosAlunos;
+
+        // Filtro por curso
+        if (
+            filtros.curso !== null &&
+            normalizarCampo(aluno.CURSO) !== filtros.curso
+        ) {
+            return false;
+        }
+
+        // Filtro por situação acadêmica
+        if (
+            filtros.situacao !== null &&
+            normalizarCampo(aluno.STATUSCURSO) !== filtros.situacao
+        ) {
+            return false;
+        }
+
+        // Filtro por período
+        if (
+            filtros.periodo !== null &&
+            normalizarCampo(aluno.CODPERLET) !== filtros.periodo
+        ) {
+            return false;
+        }
+
+        // Filtro por sexo
+        if (
+            filtros.sexo !== null &&
+            normalizarCampo(aluno.SEXO) !== filtros.sexo
+        ) {
+            return false;
+        }
+
+        // Filtro por faixa etária
+        if (
+            filtros.faixaEtaria !== null &&
+            identificarFaixaEtaria(aluno) !== filtros.faixaEtaria
+        ) {
+            return false;
+        }
+
+        // Filtro por estado
+        if (
+            filtros.estado !== null &&
+            normalizarCampo(aluno.ESTADO) !== filtros.estado
+        ) {
+            return false;
+        }
+
+        return true;
+    });
+}
+
+
 // ==========================================
 // MAPA INTERATIVO DO BRASIL
 // ==========================================
