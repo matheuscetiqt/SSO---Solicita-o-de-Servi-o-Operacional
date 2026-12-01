@@ -1460,7 +1460,21 @@ function atualizarGraficosFiltrados() {
     // Os gráficos serão conectados nesta função
     // nas próximas etapas.
 }
+// ==========================================
+// ATUALIZAR GRÁFICOS COM FILTROS INTERATIVOS
+// ==========================================
 
+function atualizarGraficosFiltrados() {
+
+    const alunos = obterAlunosFiltrados();
+
+    console.log(
+        "Atualizando gráficos com",
+        alunos.length,
+        "alunos."
+    );
+
+}
 
         // 1. Alunos por curso - Top 10
         const cursos = Object.entries(agrupar("CURSO"))
