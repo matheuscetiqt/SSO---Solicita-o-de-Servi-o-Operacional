@@ -752,7 +752,11 @@ function alternarFiltroInterativoAlunos(tipo, valor) {
         filtrosInterativosAlunos[tipo] = valor;
     }
 
-    return obterAlunosFiltrados();
+   const alunosFiltrados = obterAlunosFiltrados();
+
+atualizarKPIsFiltrados(alunosFiltrados);
+
+return alunosFiltrados;
 }
 
 
@@ -767,6 +771,33 @@ function limparFiltrosInterativosAlunos() {
     return obterAlunosFiltrados();
 }
 
+// ATUALIZAR INDICADORES CONFORME OS FILTROS
+
+function atualizarKPIsFiltrados(alunos) {
+
+    const contar = (situacao) =>
+        alunos.filter(aluno =>
+            normalizarCampo(aluno.STATUSCURSO) === situacao
+        ).length;
+
+    document.getElementById("kpiTotalAlunos").textContent =
+        alunos.length.toLocaleString("pt-BR");
+
+    document.getElementById("kpiConcluintes").textContent =
+        contar("CONCLUINTE").toLocaleString("pt-BR");
+
+    document.getElementById("kpiMatriculados").textContent =
+        contar("MATRICULADO").toLocaleString("pt-BR");
+
+    document.getElementById("kpiReprovados").textContent =
+        contar("REPROVADO").toLocaleString("pt-BR");
+
+    document.getElementById("kpiTrancados").textContent =
+        contar("TRANCADO").toLocaleString("pt-BR");
+
+    document.getElementById("kpiPreMatriculados").textContent =
+        contar("PRE-MATRICULADO").toLocaleString("pt-BR");
+}
 
 // ==========================================
 // MAPA INTERATIVO DO BRASIL
