@@ -1445,6 +1445,22 @@ onHover: function(evento, elementos, grafico) {
     });
 }
 
+        // ATUALIZAR TODOS OS GRÁFICOS COM A BASE FILTRADA
+
+function atualizarGraficosFiltrados() {
+
+    const alunos = obterAlunosFiltrados();
+
+    console.log(
+        "Atualizando gráficos com",
+        alunos.length,
+        "alunos."
+    );
+
+    // Os gráficos serão conectados nesta função
+    // nas próximas etapas.
+}
+
 
         // 1. Alunos por curso - Top 10
         const cursos = Object.entries(agrupar("CURSO"))
