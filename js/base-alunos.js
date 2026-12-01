@@ -1054,20 +1054,22 @@ const alunos = alunosDashboard;
             contarSituacao("PRE-MATRICULADO").toLocaleString("pt-BR");
 
         // Função para agrupar informações
-        function agrupar(campo) {
+       
+function agrupar(campo, base = alunos) {
 
-            const resultado = {};
+    const resultado = {};
 
-            alunos.forEach(aluno => {
+    base.forEach(aluno => {
 
-                const valor = normalizarCampo(aluno[campo]) || "SEM INFORMAÇÃO";
+        const valor = normalizarCampo(aluno[campo]) || "SEM INFORMAÇÃO";
 
-                resultado[valor] = (resultado[valor] || 0) + 1;
+        resultado[valor] = (resultado[valor] || 0) + 1;
 
-            });
+    });
 
-            return resultado;
-        }
+    return resultado;
+}
+
 
         // Cores dos gráficos
         const cores = [
