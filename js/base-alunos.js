@@ -1353,6 +1353,11 @@ onClick: function(evento, elementos, grafico) {
     alternarFiltroInterativoAlunos("periodo", valor);
 } else if (idGrafico === "graficoSexo") {
     alternarFiltroInterativoAlunos("sexo", valor);
+} else if (idGrafico === "graficoIdade") {
+    alternarFiltroInterativoAlunos(
+        "faixaEtaria",
+        grafico.data.labels[indice]
+    );
 } else {
     return;
 }
