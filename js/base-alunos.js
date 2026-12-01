@@ -641,6 +641,18 @@ if (btnImportar) {
 
 let graficosDashboard = {};
 
+// BASE E FILTROS INTERATIVOS DO DASHBOARD
+
+let alunosDashboard = [];
+
+let filtrosInterativosAlunos = {
+    curso: null,
+    situacao: null,
+    periodo: null,
+    sexo: null,
+    faixaEtaria: null,
+    estado: null
+};
 
 // ==========================================
 // MAPA INTERATIVO DO BRASIL
@@ -858,7 +870,11 @@ async function carregarDashboard() {
             collection(db, "base_alunos")
         );
 
-        const alunos = consulta.docs.map(documento => documento.data());
+        alunosDashboard = consulta.docs.map(
+    documento => documento.data()
+);
+
+const alunos = alunosDashboard;
 
         if (!alunos.length) {
             atualizarStatus("A coleção ainda não possui registros.", "erro");
