@@ -735,6 +735,39 @@ function obterAlunosFiltrados() {
 }
 
 
+
+// ALTERNAR FILTRO INTERATIVO
+
+function alternarFiltroInterativoAlunos(tipo, valor) {
+
+    if (!(tipo in filtrosInterativosAlunos)) {
+        console.warn("Tipo de filtro não reconhecido:", tipo);
+        return;
+    }
+
+    // Clicar novamente no mesmo item remove o filtro
+    if (filtrosInterativosAlunos[tipo] === valor) {
+        filtrosInterativosAlunos[tipo] = null;
+    } else {
+        filtrosInterativosAlunos[tipo] = valor;
+    }
+
+    return obterAlunosFiltrados();
+}
+
+
+// LIMPAR TODOS OS FILTROS
+
+function limparFiltrosInterativosAlunos() {
+
+    Object.keys(filtrosInterativosAlunos).forEach(tipo => {
+        filtrosInterativosAlunos[tipo] = null;
+    });
+
+    return obterAlunosFiltrados();
+}
+
+
 // ==========================================
 // MAPA INTERATIVO DO BRASIL
 // ==========================================
