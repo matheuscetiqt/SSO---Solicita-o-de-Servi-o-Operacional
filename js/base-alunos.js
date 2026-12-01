@@ -1338,11 +1338,11 @@ ctx.fillText(
             responsive: true,
             maintainAspectRatio: false,
 
-            onClick: function(evento, elementos, grafico) {
+onClick: function(evento, elementos, grafico) {
     if (!elementos.length) return;
 
     const indice = elementos[0].index;
-    const valor = grafico.data.labels[indice];
+    const valor = normalizarCampo(grafico.data.labels[indice]);
     const idGrafico = grafico.canvas.id;
 
     if (idGrafico === "graficoSituacao") {
@@ -1353,26 +1353,13 @@ ctx.fillText(
         return;
     }
 
-    const indice = elementos[0].index;
-
-    const situacao = normalizarCampo(
-        grafico.data.labels[indice]
-    );
-
-    alternarFiltroInterativoAlunos(
-        "situacao",
-        situacao
-    );
-      atualizarGraficosFiltrados();          
+    atualizarGraficosFiltrados();
 
     const alunosFiltrados = obterAlunosFiltrados();
 
-    console.log("Filtro de situação selecionado:", situacao);
-
-    console.log(
-        "Total de alunos após o filtro:",
-        alunosFiltrados.length
-    );
+    console.log("Gráfico selecionado:", idGrafico);
+    console.log("Filtro selecionado:", valor);
+    console.log("Total de alunos após o filtro:", alunosFiltrados.length);
 },
 
 onHover: function(evento, elementos, grafico) {
