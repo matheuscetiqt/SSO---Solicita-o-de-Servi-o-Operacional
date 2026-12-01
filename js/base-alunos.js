@@ -1305,6 +1305,42 @@ ctx.fillText(
             responsive: true,
             maintainAspectRatio: false,
 
+            onClick: function(evento, elementos, grafico) {
+
+    // Por enquanto, somente o gráfico de situação
+    if (grafico.canvas.id !== "graficoSituacao") return;
+
+    if (!elementos.length) return;
+
+    const indice = elementos[0].index;
+
+    const situacao = normalizarCampo(
+        grafico.data.labels[indice]
+    );
+
+    alternarFiltroInterativoAlunos(
+        "situacao",
+        situacao
+    );
+
+    const alunosFiltrados = obterAlunosFiltrados();
+
+    console.log("Filtro de situação selecionado:", situacao);
+
+    console.log(
+        "Total de alunos após o filtro:",
+        alunosFiltrados.length
+    );
+},
+
+onHover: function(evento, elementos, grafico) {
+
+    if (grafico.canvas.id !== "graficoSituacao") return;
+
+    evento.native.target.style.cursor =
+        elementos.length ? "pointer" : "default";
+},
+
             layout: {
     padding: {
         right: graficoCursos ? 40 : 0
