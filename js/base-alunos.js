@@ -1339,11 +1339,19 @@ ctx.fillText(
             maintainAspectRatio: false,
 
             onClick: function(evento, elementos, grafico) {
-
-    // Por enquanto, somente o gráfico de situação
-    if (grafico.canvas.id !== "graficoSituacao") return;
-
     if (!elementos.length) return;
+
+    const indice = elementos[0].index;
+    const valor = grafico.data.labels[indice];
+    const idGrafico = grafico.canvas.id;
+
+    if (idGrafico === "graficoSituacao") {
+        alternarFiltroInterativoAlunos("situacao", valor);
+    } else if (idGrafico === "graficoCursos") {
+        alternarFiltroInterativoAlunos("curso", valor);
+    } else {
+        return;
+    }
 
     const indice = elementos[0].index;
 
