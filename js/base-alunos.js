@@ -1475,6 +1475,23 @@ function atualizarGraficosFiltrados() {
         cursos.map(item => item[1]),
         "Alunos"
     );
+
+    // 2. Atualizar evolução por período
+
+const periodos = Object.entries(
+    agrupar("CODPERLET", alunosFiltrados)
+)
+.sort((a, b) => a[0].localeCompare(a[0], "pt-BR", {
+    numeric: true
+}));
+
+criarGrafico(
+    "graficoPeriodos",
+    "bar",
+    periodos.map(item => item[0]),
+    periodos.map(item => item[1]),
+    "Registros"
+);
 }
 
         // 1. Alunos por curso - Top 10
