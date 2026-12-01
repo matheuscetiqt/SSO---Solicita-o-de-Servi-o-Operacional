@@ -1346,12 +1346,12 @@ criarGrafico(
             "Alunos"
         );
 
-        // 6. Distribuição geográfica por estado
+        // Exibir dashboard antes de renderizar o mapa
+dashboard.hidden = false;
+
+// 6. Distribuição geográfica por estado
 const estados = agrupar("ESTADO");
 await renderizarMapaEstados(estados);
-
-        // Exibir dashboard
-        dashboard.hidden = false;
 
         atualizarStatus(
             `Dashboard atualizado com ${alunos.length.toLocaleString("pt-BR")} registros.`,
