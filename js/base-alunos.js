@@ -1345,13 +1345,15 @@ onClick: function(evento, elementos, grafico) {
     const valor = normalizarCampo(grafico.data.labels[indice]);
     const idGrafico = grafico.canvas.id;
 
-    if (idGrafico === "graficoSituacao") {
-        alternarFiltroInterativoAlunos("situacao", valor);
-    } else if (idGrafico === "graficoCursos") {
-        alternarFiltroInterativoAlunos("curso", valor);
-    } else {
-        return;
-    }
+   if (idGrafico === "graficoSituacao") {
+    alternarFiltroInterativoAlunos("situacao", valor);
+} else if (idGrafico === "graficoCursos") {
+    alternarFiltroInterativoAlunos("curso", valor);
+} else if (idGrafico === "graficoPeriodos") {
+    alternarFiltroInterativoAlunos("periodo", valor);
+} else {
+    return;
+}
 
     atualizarGraficosFiltrados();
 
