@@ -436,7 +436,8 @@ function gerarHash(texto) {
 }
 
 
-// IMPORTAR BASE PARA O FIRESTORE
+
+// IMPORTAR E SUBSTITUIR A BASE NO FIRESTORE
 
 async function importarBaseFirestore() {
 
@@ -456,45 +457,25 @@ async function importarBaseFirestore() {
         return;
     }
 
-    const confirmar = window.confirm(
-        `Você está prestes a importar ${linhasPlanilhaAtual.length.toLocaleString("pt-BR")} registros. Deseja continuar?`
-    );
-
-    if (!confirmar) return;
-
     btnImportar.disabled = true;
 
     const total = linhasPlanilhaAtual.length;
     const tamanhoLote = 400;
 
     let processados = 0;
+    let removidos = 0;
     let historicoRef = null;
 
     try {
 
         atualizarStatus(
-            "Preparando importação para o Firebase...",
+            "Validando os registros da nova base...",
             "sucesso"
         );
 
-        // Criar registro inicial no histórico
-
-        historicoRef = await addDoc(
-            collection(db, "historico_importacoes_alunos"),
-            {
-                arquivo: nomeArquivo.textContent,
-                totalRegistros: total,
-                processados: 0,
-                status: "em andamento",
-                usuario: usuarioAtual.email || "",
-                usuarioUid: usuarioAtual.uid,
-                iniciadoEm: serverTimestamp()
-            }
-        );
+        // 1. PREPARAR OS REGISTROS E IDENTIFICADORES
 
         const ocorrencias = new Map();
-
-        // Preparar identificadores sem perder duplicidades
 
         const registros = linhasPlanilhaAtual.map(linha => {
 
@@ -531,7 +512,62 @@ async function importarBaseFirestore() {
 
         });
 
-        // Gravar em lotes de até 400 documentos
+        // 2. CONSULTAR A BASE ATUAL
+
+        atualizarStatus(
+            "Consultando os registros atuais do Firebase...",
+            "sucesso"
+        );
+
+        const consultaAnterior = await getDocs(
+            collection(db, "base_alunos")
+        );
+
+        const documentosAntigos = consultaAnterior.docs;
+
+        // 3. CONFIRMAR A SUBSTITUIÇÃO
+
+        const confirmar = window.confirm(
+            `ATENÇÃO: SUBSTITUIÇÃO COMPLETA DA BASE\n\n` +
+            `Registros na base atual: ${documentosAntigos.length.toLocaleString("pt-BR")}\n` +
+            `Registros na nova planilha: ${total.toLocaleString("pt-BR")}\n\n` +
+            `A nova planilha será a base oficial. ` +
+            `Os registros antigos que não estiverem na nova planilha serão excluídos.\n\n` +
+            `Deseja continuar?`
+        );
+
+        if (!confirmar) {
+            atualizarStatus(
+                "Substituição cancelada. A base anterior foi mantida.",
+                ""
+            );
+            return;
+        }
+
+        // 4. CRIAR HISTÓRICO
+
+        historicoRef = await addDoc(
+            collection(db, "historico_importacoes_alunos"),
+            {
+                arquivo: nomeArquivo.textContent,
+                totalRegistros: total,
+                registrosAntigos: documentosAntigos.length,
+                processados: 0,
+                removidos: 0,
+                tipo: "substituição completa",
+                status: "em andamento",
+                usuario: usuarioAtual.email || "",
+                usuarioUid: usuarioAtual.uid,
+                iniciadoEm: serverTimestamp()
+            }
+        );
+
+        // 5. GRAVAR A NOVA BASE
+
+        atualizarStatus(
+            "Gravando os registros da nova base...",
+            "sucesso"
+        );
 
         for (
             let inicio = 0;
@@ -563,7 +599,7 @@ async function importarBaseFirestore() {
             processados += grupo.length;
 
             atualizarStatus(
-                `Importação em andamento: ${processados.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} registros.`,
+                `Gravando nova base: ${processados.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} registros.`,
                 "sucesso"
             );
 
@@ -574,46 +610,104 @@ async function importarBaseFirestore() {
 
         }
 
-        // Finalizar histórico
+        // 6. IDENTIFICAR REGISTROS ANTIGOS QUE NÃO ESTÃO NA NOVA BASE
+
+        const idsNovos = new Set(
+            registros.map(registro => registro.identificador)
+        );
+
+        const documentosParaExcluir = documentosAntigos.filter(
+            documento => !idsNovos.has(documento.id)
+        );
+
+        // 7. EXCLUIR REGISTROS ANTIGOS EM LOTES
+
+        atualizarStatus(
+            "Removendo registros que não existem mais na nova base...",
+            "sucesso"
+        );
+
+        for (
+            let inicio = 0;
+            inicio < documentosParaExcluir.length;
+            inicio += tamanhoLote
+        ) {
+
+            const lote = writeBatch(db);
+
+            const grupo = documentosParaExcluir.slice(
+                inicio,
+                inicio + tamanhoLote
+            );
+
+            grupo.forEach(documento => {
+                lote.delete(documento.ref);
+            });
+
+            await lote.commit();
+
+            removidos += grupo.length;
+
+            await updateDoc(historicoRef, {
+                removidos,
+                atualizadoEm: serverTimestamp()
+            });
+
+        }
+
+        // 8. FINALIZAR HISTÓRICO
 
         await updateDoc(historicoRef, {
             status: "concluída",
             processados,
+            removidos,
+            totalFinal: total,
             finalizadoEm: serverTimestamp()
         });
 
         atualizarStatus(
-            `Importação concluída! ${processados.toLocaleString("pt-BR")} registros processados.`,
+            `Substituição concluída! ${processados.toLocaleString("pt-BR")} registros importados e ${removidos.toLocaleString("pt-BR")} registros antigos removidos.`,
             "sucesso"
         );
 
-        console.log("Importação concluída:", {
-            total: processados,
+        console.log("Substituição da base concluída:", {
+            registrosImportados: processados,
+            registrosRemovidos: removidos,
             historico: historicoRef.id
         });
 
+        // Atualizar o dashboard com a nova base
+        await carregarDashboard();
+
     } catch (erro) {
 
-        console.error("Erro na importação:", erro);
+        console.error("Erro na substituição da base:", erro);
 
         if (historicoRef) {
+
             try {
+
                 await updateDoc(historicoRef, {
                     status: "erro ou parcial",
                     processados,
+                    removidos,
                     mensagemErro: erro.message,
                     finalizadoEm: serverTimestamp()
                 });
+
             } catch (erroHistorico) {
+
                 console.error(
                     "Não foi possível atualizar o histórico:",
                     erroHistorico
                 );
+
             }
+
         }
 
         atualizarStatus(
-            `Falha na importação. ${processados} registros foram processados. ${erro.message}`,
+            `Falha na substituição. Importados: ${processados}. Removidos: ${removidos}. Erro: ${erro.message}`,
             "erro"
         );
 
@@ -624,7 +718,6 @@ async function importarBaseFirestore() {
     }
 
 }
-
 
 // EVENTO DO BOTÃO
 
