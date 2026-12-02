@@ -1471,16 +1471,10 @@ atualizarGraficosFiltrados = function() {
 
     const alunosFiltrados = obterAlunosFiltrados();
 
-    console.log(
-        "Atualizando gráficos com",
-        alunosFiltrados.length,
-        "alunos."
-    );
+    console.log("Atualizando gráficos:", alunosFiltrados.length);
 
-    // 1. Atualizar alunos por curso - Top 10
-    const cursos = Object.entries(
-        agrupar("CURSO", alunosFiltrados)
-    )
+    // 1. Alunos por curso
+    const cursos = Object.entries(agrupar("CURSO", alunosFiltrados))
         .sort((a, b) => b[1] - a[1])
         .slice(0, 10);
 
@@ -1492,22 +1486,70 @@ atualizarGraficosFiltrados = function() {
         "Alunos"
     );
 
-    // 2. Atualizar evolução por período
+    // 2. Situação acadêmica
+    const situacoes = agrupar("STATUSCURSO", alunosFiltrados);
 
-const periodos = Object.entries(
-    agrupar("CODPERLET", alunosFiltrados)
-)
-.sort((a, b) => a[0].localeCompare(a[0], "pt-BR", {
-    numeric: true
-}));
+    criarGrafico(
+        "graficoSituacao",
+        "doughnut",
+        Object.keys(situacoes),
+        Object.values(situacoes),
+        "Registros"
+    );
 
-criarGrafico(
-    "graficoPeriodos",
-    "bar",
-    periodos.map(item => item[0]),
-    periodos.map(item => item[1]),
-    "Registros"
-);
+    // 3. Evolução por período
+    const periodos = Object.entries(agrupar("CODPERLET", alunosFiltrados))
+        .sort((a, b) => a[0].localeCompare(b[0], "pt-BR", {
+            numeric: true
+        }));
+
+    criarGrafico(
+        "graficoPeriodos",
+        "bar",
+        periodos.map(item => item[0]),
+        periodos.map(item => item[1]),
+        "Registros"
+    );
+
+    // 4. Distribuição por sexo
+    const sexos = agrupar("SEXO", alunosFiltrados);
+
+    document.getElementById("totalMasculino").textContent =
+        Number(sexos["M"] || 0).toLocaleString("pt-BR");
+
+    document.getElementById("totalFeminino").textContent =
+        Number(sexos["F"] || 0).toLocaleString("pt-BR");
+
+    criarGrafico(
+        "graficoSexo",
+        "doughnut",
+        Object.keys(sexos),
+        Object.values(sexos),
+        "Alunos"
+    );
+
+    // 5. Faixa etária
+    const faixas = {
+        "Até 20 anos": 0,
+        "21 a 30 anos": 0,
+        "31 a 40 anos": 0,
+        "41 a 50 anos": 0,
+        "Acima de 50 anos": 0,
+        "Sem informação": 0
+    };
+
+    alunosFiltrados.forEach(aluno => {
+        faixas[identificarFaixaEtaria(aluno)]++;
+    });
+
+    criarGrafico(
+        "graficoIdade",
+        "bar",
+        Object.keys(faixas),
+        Object.values(faixas),
+        "Alunos"
+    );
+
 };
 
         // 1. Alunos por curso - Top 10
