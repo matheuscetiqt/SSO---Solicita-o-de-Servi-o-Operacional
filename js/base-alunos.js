@@ -977,9 +977,9 @@ layer.on({
         camadaEstados.resetStyle(layer);
     },
 
-    click: function() {
+    click: async function() {
         alternarFiltroInterativoAlunos("estado", uf);
-        atualizarGraficosFiltrados();
+        await atualizarGraficosFiltrados();
 
         const alunosFiltrados = obterAlunosFiltrados();
 
@@ -1350,7 +1350,7 @@ ctx.fillText(
             responsive: true,
             maintainAspectRatio: false,
 
-onClick: function(evento, elementos, grafico) {
+onClick: async function(evento, elementos, grafico) {
     if (!elementos.length) return;
 
     const indice = elementos[0].index;
@@ -1374,7 +1374,7 @@ onClick: function(evento, elementos, grafico) {
     return;
 }
 
-    atualizarGraficosFiltrados();
+    await atualizarGraficosFiltrados();
 
     const alunosFiltrados = obterAlunosFiltrados();
 
@@ -1467,7 +1467,7 @@ onHover: function(evento, elementos, grafico) {
         // ATUALIZAR TODOS OS GRÁFICOS COM A BASE FILTRADA
 
 
-atualizarGraficosFiltrados = function() {
+atualizarGraficosFiltrados = async function() {
 
     const alunosFiltrados = obterAlunosFiltrados();
 
@@ -1553,7 +1553,7 @@ atualizarGraficosFiltrados = function() {
     // 6. Atualizar mapa conforme os filtros selecionados
     const estadosFiltrados = agrupar("ESTADO", alunosFiltrados);
 
-    renderizarMapaEstados(estadosFiltrados);
+   await renderizarMapaEstados(estadosFiltrados);
 
 };
 
