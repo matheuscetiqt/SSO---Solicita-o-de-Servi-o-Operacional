@@ -1550,6 +1550,11 @@ atualizarGraficosFiltrados = function() {
         "Alunos"
     );
 
+    // 6. Atualizar mapa conforme os filtros selecionados
+    const estadosFiltrados = agrupar("ESTADO", alunosFiltrados);
+
+    renderizarMapaEstados(estadosFiltrados);
+
 };
 
         // 1. Alunos por curso - Top 10
