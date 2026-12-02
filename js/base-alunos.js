@@ -782,10 +782,6 @@ function atualizarResumoFiltrosAlunos() {
 
 // SINCRONIZAR FILTROS COM A TELA
 function sincronizarControlesFiltros() {
-
-   
-function sincronizarControlesFiltros() {
-
     Object.entries(configuracaoFiltrosAlunos).forEach(([tipo, config]) => {
 
         const select = document.getElementById(config.id);
