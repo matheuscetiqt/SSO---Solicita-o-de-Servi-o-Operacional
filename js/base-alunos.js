@@ -647,18 +647,31 @@ let atualizarGraficosFiltrados = null;
 
 let alunosDashboard = [];
 
+// ==========================================
+// FILTROS INTERATIVOS DA BASE DE ALUNOS
+// ==========================================
+
 let filtrosInterativosAlunos = {
-    curso: null,
-    situacao: null,
-    periodo: null,
-    sexo: null,
-    faixaEtaria: null,
-    estado: null
+    curso: [],
+    situacao: [],
+    periodo: [],
+    sexo: [],
+    faixaEtaria: [],
+    estado: []
+};
+
+// Configuração dos filtros HTML
+const configuracaoFiltrosAlunos = {
+    curso: { id: "filtroCurso", campo: "CURSO" },
+    situacao: { id: "filtroSituacao", campo: "STATUSCURSO" },
+    periodo: { id: "filtroPeriodo", campo: "CODPERLET" },
+    sexo: { id: "filtroSexo", campo: "SEXO" },
+    faixaEtaria: { id: "filtroFaixaEtaria" },
+    estado: { id: "filtroEstado", campo: "ESTADO" }
 };
 
 
-// IDENTIFICAR A FAIXA ETÁRIA DO ALUNO
-
+// IDENTIFICAR FAIXA ETÁRIA
 function identificarFaixaEtaria(aluno) {
 
     const idade = Number(aluno.IDADE);
@@ -676,108 +689,211 @@ function identificarFaixaEtaria(aluno) {
 }
 
 
-// OBTER ALUNOS RESPEITANDO OS FILTROS ATIVOS
-
+// OBTER ALUNOS FILTRADOS
 function obterAlunosFiltrados() {
 
     return alunosDashboard.filter(aluno => {
 
-        const filtros = filtrosInterativosAlunos;
+        const valores = {
+            curso: normalizarCampo(aluno.CURSO) || "SEM INFORMAÇÃO",
+            situacao: normalizarCampo(aluno.STATUSCURSO) || "SEM INFORMAÇÃO",
+            periodo: normalizarCampo(aluno.CODPERLET) || "SEM INFORMAÇÃO",
+            sexo: normalizarCampo(aluno.SEXO) || "SEM INFORMAÇÃO",
+            faixaEtaria: identificarFaixaEtaria(aluno),
+            estado: normalizarCampo(aluno.ESTADO) || "SEM INFORMAÇÃO"
+        };
 
-        // Filtro por curso
-        if (
-            filtros.curso !== null &&
-            normalizarCampo(aluno.CURSO) !== filtros.curso
-        ) {
-            return false;
-        }
+        return Object.keys(filtrosInterativosAlunos).every(tipo => {
 
-        // Filtro por situação acadêmica
-        if (
-            filtros.situacao !== null &&
-            normalizarCampo(aluno.STATUSCURSO) !== filtros.situacao
-        ) {
-            return false;
-        }
+            const selecionados = filtrosInterativosAlunos[tipo];
 
-        // Filtro por período
-        if (
-            filtros.periodo !== null &&
-            normalizarCampo(aluno.CODPERLET) !== filtros.periodo
-        ) {
-            return false;
-        }
+            return selecionados.length === 0 ||
+                selecionados.includes(valores[tipo]);
 
-        // Filtro por sexo
-        if (
-            filtros.sexo !== null &&
-            normalizarCampo(aluno.SEXO) !== filtros.sexo
-        ) {
-            return false;
-        }
+        });
 
-        // Filtro por faixa etária
-        if (
-            filtros.faixaEtaria !== null &&
-            identificarFaixaEtaria(aluno) !== filtros.faixaEtaria
-        ) {
-            return false;
-        }
-
-        // Filtro por estado
-        if (
-            filtros.estado !== null &&
-            normalizarCampo(aluno.ESTADO) !== filtros.estado
-        ) {
-            return false;
-        }
-
-        return true;
     });
+
 }
 
 
+// OBTER OPÇÕES DISPONÍVEIS
+function obterOpcoesFiltro(tipo) {
 
-// ALTERNAR FILTRO INTERATIVO
+    if (tipo === "faixaEtaria") {
+        return [
+            "Até 20 anos",
+            "21 a 30 anos",
+            "31 a 40 anos",
+            "41 a 50 anos",
+            "Acima de 50 anos",
+            "Sem informação"
+        ];
+    }
 
+    const campo = configuracaoFiltrosAlunos[tipo].campo;
+
+    const valores = alunosDashboard.map(aluno =>
+        normalizarCampo(aluno[campo]) || "SEM INFORMAÇÃO"
+    );
+
+    return [...new Set(valores)].sort((a, b) =>
+        a.localeCompare(b, "pt-BR", {
+            numeric: true,
+            sensitivity: "base"
+        })
+    );
+
+}
+
+
+// ATUALIZAR RESUMO DOS FILTROS
+function atualizarResumoFiltrosAlunos() {
+
+    const resumo = document.getElementById("resumoFiltrosAlunos");
+    const total = document.getElementById("totalRegistrosFiltrados");
+
+    const quantidadeFiltros = Object.values(filtrosInterativosAlunos)
+        .reduce((soma, valores) => soma + valores.length, 0);
+
+    const alunosFiltrados = obterAlunosFiltrados();
+
+    if (resumo) {
+        resumo.textContent = quantidadeFiltros
+            ? `${quantidadeFiltros} seleção(ões) ativa(s)`
+            : "Nenhum filtro aplicado";
+    }
+
+    if (total) {
+        total.textContent =
+            `${alunosFiltrados.length.toLocaleString("pt-BR")} de ${alunosDashboard.length.toLocaleString("pt-BR")} registros`;
+    }
+
+}
+
+
+// SINCRONIZAR FILTROS COM A TELA
+function sincronizarControlesFiltros() {
+
+    Object.entries(configuracaoFiltrosAlunos).forEach(([tipo, config]) => {
+
+        const select = document.getElementById(config.id);
+
+        if (!select) return;
+
+        Array.from(select.options).forEach(option => {
+            option.selected =
+                filtrosInterativosAlunos[tipo].includes(option.value);
+        });
+
+    });
+
+    atualizarResumoFiltrosAlunos();
+
+}
+
+
+// INICIALIZAR OS FILTROS
+function inicializarFiltrosDashboard() {
+
+    Object.entries(configuracaoFiltrosAlunos).forEach(([tipo, config]) => {
+
+        const select = document.getElementById(config.id);
+
+        if (!select) return;
+
+        select.innerHTML = "";
+
+        obterOpcoesFiltro(tipo).forEach(valor => {
+
+            const option = document.createElement("option");
+
+            option.value = valor;
+            option.textContent = valor;
+
+            select.appendChild(option);
+
+        });
+
+        if (!select.dataset.eventoConfigurado) {
+
+            select.dataset.eventoConfigurado = "true";
+
+            select.addEventListener("change", () => {
+
+                filtrosInterativosAlunos[tipo] = Array.from(
+                    select.selectedOptions,
+                    option => option.value
+                );
+
+                atualizarResumoFiltrosAlunos();
+                atualizarGraficosFiltrados();
+
+            });
+
+        }
+
+    });
+
+
+    const btnLimpar = document.getElementById("btnLimparFiltros");
+
+    if (btnLimpar && !btnLimpar.dataset.eventoConfigurado) {
+
+        btnLimpar.dataset.eventoConfigurado = "true";
+
+        btnLimpar.addEventListener(
+            "click",
+            limparFiltrosInterativosAlunos
+        );
+
+    }
+
+    sincronizarControlesFiltros();
+
+}
+
+
+// ALTERNAR FILTRO PELOS GRÁFICOS E MAPA
 function alternarFiltroInterativoAlunos(tipo, valor) {
 
-    if (!(tipo in filtrosInterativosAlunos)) {
-        console.warn("Tipo de filtro não reconhecido:", tipo);
-        return;
-    }
+    if (!(tipo in filtrosInterativosAlunos)) return;
 
-    // Clicar novamente no mesmo item remove o filtro
-    if (filtrosInterativosAlunos[tipo] === valor) {
-        filtrosInterativosAlunos[tipo] = null;
+    const selecionados = filtrosInterativosAlunos[tipo];
+
+    const indice = selecionados.indexOf(valor);
+
+    if (indice >= 0) {
+        selecionados.splice(indice, 1);
     } else {
-        filtrosInterativosAlunos[tipo] = valor;
+        selecionados.push(valor);
     }
 
-   const alunosFiltrados = obterAlunosFiltrados();
+    sincronizarControlesFiltros();
 
-atualizarKPIsFiltrados(alunosFiltrados);
+    return obterAlunosFiltrados();
 
-return alunosFiltrados;
 }
 
 
 // LIMPAR TODOS OS FILTROS
-
 function limparFiltrosInterativosAlunos() {
 
     Object.keys(filtrosInterativosAlunos).forEach(tipo => {
-        filtrosInterativosAlunos[tipo] = null;
+        filtrosInterativosAlunos[tipo] = [];
     });
 
-    return obterAlunosFiltrados();
+    sincronizarControlesFiltros();
+
+    atualizarGraficosFiltrados();
+
 }
 
-// ATUALIZAR INDICADORES CONFORME OS FILTROS
 
+// ATUALIZAR INDICADORES
 function atualizarKPIsFiltrados(alunos) {
 
-    const contar = (situacao) =>
+    const contar = situacao =>
         alunos.filter(aluno =>
             normalizarCampo(aluno.STATUSCURSO) === situacao
         ).length;
@@ -799,8 +915,8 @@ function atualizarKPIsFiltrados(alunos) {
 
     document.getElementById("kpiPreMatriculados").textContent =
         contar("PRE-MATRICULADO").toLocaleString("pt-BR");
-}
 
+}
 // ==========================================
 // MAPA INTERATIVO DO BRASIL
 // ==========================================
@@ -1037,6 +1153,9 @@ const alunos = alunosDashboard;
             atualizarStatus("A coleção ainda não possui registros.", "erro");
             return;
         }
+
+        // Inicializar filtros após carregar a base
+inicializarFiltrosDashboard();
 
         // Normalizar situações
         const situacoes = alunos.map(aluno =>
@@ -1377,6 +1496,9 @@ onClick: async function(evento, elementos, grafico) {
     await atualizarGraficosFiltrados();
 
     const alunosFiltrados = obterAlunosFiltrados();
+
+    atualizarKPIsFiltrados(alunosFiltrados);
+atualizarResumoFiltrosAlunos();
 
     console.log("Gráfico selecionado:", idGrafico);
     console.log("Filtro selecionado:", valor);
