@@ -6303,132 +6303,241 @@ label[for="filtroMes"] {
 
 .dashboard-filtros {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
+    border: 1px solid #e0e3e7;
+    border-radius: 18px;
     padding: 24px;
     margin: 24px 0;
-    box-shadow: 0 4px 18px rgba(18, 59, 93, 0.05);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
 }
 
 /* CABEÇALHO */
 
 .dashboard-filtros-cabecalho {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 24px;
+    gap: 16px;
+    margin-bottom: 20px;
 }
 
-.dashboard-filtros-titulo {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.dashboard-filtros-titulo h3 {
-    color: #123b5d;
-    font-size: 17px;
+.dashboard-filtros-cabecalho h3 {
+    color: #20252b;
+    font-size: 16px;
     font-weight: 600;
-    margin: 0 0 5px;
+    margin: 0 0 7px;
 }
 
-.dashboard-filtros-titulo p {
-    color: #64748b;
-    font-size: 13px;
+.dashboard-filtros-cabecalho p {
+    color: #777e87;
+    font-size: 12px;
     margin: 0;
 }
 
-.dashboard-filtros-icone {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eaf3fa;
-    color: #1769aa;
-    border-radius: 11px;
-    font-size: 17px;
-}
-
-/* BOTÃO LIMPAR */
-
-.btn-limpar-filtros {
-    width: auto !important;
-    min-width: 145px;
-    padding: 10px 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: #ffffff;
-    color: #1769aa;
-    border: 1px solid #1769aa;
-    border-radius: 8px;
-    font-size: 12px;
+.filtros-dimensoes {
+    background: #e8f2ff;
+    color: #0875e1;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
-.btn-limpar-filtros:hover {
-    background: #1769aa;
-    color: #ffffff;
-}
-
-/* GRADE DOS SEIS FILTROS */
+/* GRADE DOS FILTROS */
 
 .dashboard-filtros-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
 }
 
-/* CADA FILTRO */
+/* CARTÃO INDIVIDUAL */
 
 .filtro-grupo {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
+    gap: 12px;
     min-width: 0;
+    padding: 14px 13px 12px;
+    border: 1px solid #dedfe2;
+    border-radius: 11px;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
 }
+
+.filtro-grupo:focus-within {
+    border-color: #1681dc;
+}
+
+/* RÓTULO */
 
 .filtro-grupo label {
-    color: #334155;
-    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #252a30;
+    font-size: 14px;
     font-weight: 600;
+    margin: 0;
 }
 
-.filtro-grupo select {
-    display: block;
+/* ÍCONES */
+
+.filtro-grupo label::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #0875d1;
+    font-size: 14px;
+}
+
+.filtro-grupo:nth-child(1) label::before {
+    content: "\f19d";
+}
+
+.filtro-grupo:nth-child(2) label::before {
+    content: "\f14a";
+}
+
+.filtro-grupo:nth-child(3) label::before {
+    content: "\f073";
+}
+
+.filtro-grupo:nth-child(4) label::before {
+    content: "\f0c0";
+}
+
+.filtro-grupo:nth-child(5) label::before {
+    content: "\f2bd";
+}
+
+.filtro-grupo:nth-child(6) label::before {
+    content: "\f3c5";
+}
+
+/* ESCONDER SELECT NATIVO */
+
+.filtro-grupo select[hidden] {
+    display: none !important;
+}
+
+/* CAMPO PERSONALIZADO */
+
+.filtro-multiselect {
+    position: relative;
     width: 100%;
-    min-width: 0;
-    height: 112px;
-    padding: 8px;
-    background: #f8fafc;
-    border: 1px solid #dbe3ec;
+}
+
+.filtro-multiselect-trigger {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid transparent;
     border-radius: 8px;
-    color: #334155;
+    background: #f1f1f1;
+    color: #555b62;
     font-family: inherit;
     font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.filtro-multiselect-trigger:hover {
+    background: #eaeef3;
+}
+
+.filtro-multiselect-trigger:focus {
     outline: none;
+    border-color: #1681dc;
+    background: #ffffff;
+}
+
+.filtro-multiselect-trigger i {
+    color: #626a73;
+    font-size: 11px;
+}
+
+.filtro-multiselect-trigger .filtro-placeholder {
+    color: #626a73;
+}
+
+.filtro-multiselect-trigger .filtro-selecionados {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* MENU DE OPÇÕES */
+
+.filtro-multiselect-menu {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #dfe4ea;
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.filtro-multiselect.aberto .filtro-multiselect-menu {
+    display: block;
+}
+
+.filtro-multiselect-busca {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.filtro-multiselect-busca:focus {
+    border-color: #1681dc;
+}
+
+.filtro-multiselect-opcoes {
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.filtro-multiselect-opcao {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    border-radius: 6px;
+    color: #3d4650;
+    font-size: 12px;
     cursor: pointer;
 }
 
-.filtro-grupo select:focus {
-    border-color: #1769aa;
-    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+.filtro-multiselect-opcao:hover {
+    background: #f0f6fc;
 }
 
-.filtro-grupo select option {
-    padding: 5px;
+.filtro-multiselect-opcao input {
+    accent-color: #0875d1;
+    cursor: pointer;
 }
 
-.filtro-grupo small {
-    color: #94a3b8;
-    font-size: 11px;
+.filtro-multiselect-vazio {
+    padding: 12px 8px;
+    color: #9299a1;
+    font-size: 12px;
+    text-align: center;
 }
 
 /* RODAPÉ */
@@ -6437,54 +6546,58 @@ label[for="filtroMes"] {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid #edf1f5;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #eceef0;
 }
 
 #resumoFiltrosAlunos {
-    color: #1769aa;
-    font-size: 12px;
-    font-weight: 600;
+    color: #737980;
+    font-size: 11px;
 }
 
 #totalRegistrosFiltrados {
-    color: #64748b;
-    font-size: 12px;
+    color: #737980;
+    font-size: 11px;
 }
 
-/* TABLETS */
-
-@media (max-width: 900px) {
-    .dashboard-filtros-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+.btn-limpar-filtros {
+    width: auto !important;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #737980;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
 }
 
-/* CELULARES */
+.btn-limpar-filtros:hover {
+    color: #0875d1;
+    background: transparent;
+}
 
-@media (max-width: 600px) {
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
     .dashboard-filtros {
-        padding: 16px;
-    }
-
-    .dashboard-filtros-cabecalho {
-        align-items: flex-start;
-        flex-direction: column;
+        padding: 17px;
     }
 
     .dashboard-filtros-grid {
         grid-template-columns: 1fr;
     }
 
-    .btn-limpar-filtros {
-        width: 100% !important;
+    .dashboard-filtros-cabecalho {
+        align-items: flex-start;
     }
+}
 
+@media (max-width: 450px) {
     .dashboard-filtros-rodape {
         align-items: flex-start;
         flex-direction: column;
     }
 }
+
