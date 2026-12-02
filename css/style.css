@@ -6295,3 +6295,133 @@ label[for="filtroMes"] {
     font-size: 11px;
     color: #64748b;
 }
+/* ==========================================
+   PAINEL DE FILTROS — BASE DE ALUNOS
+========================================== */
+
+.dashboard-filtros {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 24px 0;
+    box-shadow: 0 4px 15px rgba(18, 59, 93, 0.05);
+}
+
+.dashboard-filtros h3 {
+    color: #123b5d;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.dashboard-filtros p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 20px;
+}
+
+.filtros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.filtro-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filtro-item label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filtro-item select {
+    width: 100%;
+    min-height: 110px;
+    padding: 9px 10px;
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filtro-item select:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+}
+
+.filtro-item select option {
+    padding: 5px;
+}
+
+.filtros-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-limpar-filtros {
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-limpar-filtros:hover {
+    background: #f1f5f9;
+    border-color: #1769aa;
+    color: #1769aa;
+}
+
+#resumoFiltrosAlunos {
+    color: #1769aa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#totalRegistrosFiltrados {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .filtros-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-filtros {
+        padding: 16px;
+    }
+
+    .filtros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros-acoes {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
