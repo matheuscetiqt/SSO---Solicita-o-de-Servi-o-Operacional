@@ -913,6 +913,17 @@ function exportarAlunosExcel() {
 }
 
 
+ // EVENTO DO BOTÃO EXPORTAR EXCEL
+
+const btnExportarExcel = document.getElementById("btnExportarExcel");
+
+if (btnExportarExcel) {
+    btnExportarExcel.addEventListener(
+        "click",
+        exportarAlunosExcel
+    );
+}
+
 
 // OBTER OPÇÕES DISPONÍVEIS
 function obterOpcoesFiltro(tipo) {
