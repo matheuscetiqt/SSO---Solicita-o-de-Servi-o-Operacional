@@ -1643,17 +1643,13 @@ criarGrafico(
             }
         });
 
-             criarGrafico(
-        "graficoIdade",
-        "bar",
-        Object.keys(faixas),
-        Object.values(faixas),
-        "Alunos"
-                  // 6. Atualizar mapa conforme os filtros selecionados
-    const estadosFiltrados = agrupar("ESTADO", alunosFiltrados);
-
-    renderizarMapaEstados(estadosFiltrados);
-    );
+          criarGrafico(
+    "graficoIdade",
+    "bar",
+    Object.keys(faixas),
+    Object.values(faixas),
+    "Alunos"
+);
         // Exibir dashboard antes de renderizar o mapa
 dashboard.hidden = false;
 
