@@ -748,43 +748,76 @@ function obterOpcoesFiltro(tipo) {
 
 
 // ATUALIZAR RESUMO DOS FILTROS
+
 function atualizarResumoFiltrosAlunos() {
 
     const resumo = document.getElementById("resumoFiltrosAlunos");
-    const total = document.getElementById("totalRegistrosFiltrados");
 
-    const quantidadeFiltros = Object.values(filtrosInterativosAlunos)
-        .reduce((soma, valores) => soma + valores.length, 0);
+    const ativos = Object.entries(filtrosInterativosAlunos)
+        .filter(([tipo, valores]) => valores.length > 0);
 
-    const alunosFiltrados = obterAlunosFiltrados();
+    if (!resumo) return;
 
-    if (resumo) {
-        resumo.textContent = quantidadeFiltros
-            ? `${quantidadeFiltros} seleção(ões) ativa(s)`
-            : "Nenhum filtro aplicado";
+    if (ativos.length === 0) {
+        resumo.textContent = "Filtros selecionados aparecerão aqui.";
+        return;
     }
 
-    if (total) {
-        total.textContent =
-            `${alunosFiltrados.length.toLocaleString("pt-BR")} de ${alunosDashboard.length.toLocaleString("pt-BR")} registros`;
-    }
+    const nomes = {
+        curso: "Curso",
+        situacao: "Situação",
+        periodo: "Período",
+        sexo: "Sexo",
+        faixaEtaria: "Faixa etária",
+        estado: "Estado"
+    };
+
+    resumo.textContent = ativos.map(([tipo, valores]) =>
+        `${nomes[tipo]}: ${valores.join(", ")}`
+    ).join("  •  ");
 
 }
+
 
 
 // SINCRONIZAR FILTROS COM A TELA
 function sincronizarControlesFiltros() {
 
+   
+function sincronizarControlesFiltros() {
+
     Object.entries(configuracaoFiltrosAlunos).forEach(([tipo, config]) => {
 
         const select = document.getElementById(config.id);
+        const container = document.querySelector(
+            `.filtro-multiselect[data-filtro="${tipo}"]`
+        );
 
-        if (!select) return;
+        if (!select || !container) return;
 
+        const selecionados = filtrosInterativosAlunos[tipo];
+
+        // Sincronizar select oculto
         Array.from(select.options).forEach(option => {
-            option.selected =
-                filtrosInterativosAlunos[tipo].includes(option.value);
+            option.selected = selecionados.includes(option.value);
         });
+
+        // Atualizar caixas de seleção do menu
+        container.querySelectorAll(".filtro-multiselect-opcao input")
+            .forEach(checkbox => {
+                checkbox.checked = selecionados.includes(checkbox.value);
+            });
+
+        // Atualizar texto do campo
+        const texto = container.querySelector(".filtro-selecionados");
+
+        if (texto) {
+            texto.textContent = selecionados.length
+                ? selecionados.length === 1
+                    ? selecionados[0]
+                    : `${selecionados.length} opções selecionadas`
+                : "Todos";
+        }
 
     });
 
@@ -793,7 +826,133 @@ function sincronizarControlesFiltros() {
 }
 
 
+function criarMenuMultiselect(tipo, select) {
+
+    const container = document.querySelector(
+        `.filtro-multiselect[data-filtro="${tipo}"]`
+    );
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    // BOTÃO PRINCIPAL
+    const trigger = document.createElement("button");
+
+    trigger.type = "button";
+    trigger.className = "filtro-multiselect-trigger";
+
+    trigger.innerHTML = `
+        <span class="filtro-selecionados">Todos</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    `;
+
+    // MENU
+    const menu = document.createElement("div");
+    menu.className = "filtro-multiselect-menu";
+
+    // CAMPO DE PESQUISA
+    const busca = document.createElement("input");
+
+    busca.type = "text";
+    busca.className = "filtro-multiselect-busca";
+    busca.placeholder = "Pesquisar opção...";
+
+    // LISTA DE OPÇÕES
+    const lista = document.createElement("div");
+    lista.className = "filtro-multiselect-opcoes";
+
+    Array.from(select.options).forEach(option => {
+
+        const item = document.createElement("label");
+        item.className = "filtro-multiselect-opcao";
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.value = option.value;
+
+        const texto = document.createElement("span");
+        texto.textContent = option.textContent;
+
+        checkbox.addEventListener("change", () => {
+
+            const selecionados = filtrosInterativosAlunos[tipo];
+
+            if (checkbox.checked) {
+
+                if (!selecionados.includes(checkbox.value)) {
+                    selecionados.push(checkbox.value);
+                }
+
+            } else {
+
+                const indice = selecionados.indexOf(checkbox.value);
+
+                if (indice >= 0) {
+                    selecionados.splice(indice, 1);
+                }
+
+            }
+
+            sincronizarControlesFiltros();
+            atualizarGraficosFiltrados();
+
+        });
+
+        item.appendChild(checkbox);
+        item.appendChild(texto);
+
+        lista.appendChild(item);
+
+    });
+
+    // PESQUISA DAS OPÇÕES
+    busca.addEventListener("input", () => {
+
+        const termo = normalizarCampo(busca.value);
+
+        lista.querySelectorAll(".filtro-multiselect-opcao")
+            .forEach(item => {
+
+                const texto = normalizarCampo(item.textContent);
+
+                item.style.display = texto.includes(termo)
+                    ? "flex"
+                    : "none";
+
+            });
+
+    });
+
+    // ABRIR E FECHAR
+    trigger.addEventListener("click", () => {
+
+        const estavaAberto = container.classList.contains("aberto");
+
+        document.querySelectorAll(".filtro-multiselect.aberto")
+            .forEach(item => item.classList.remove("aberto"));
+
+        if (!estavaAberto) {
+            container.classList.add("aberto");
+            busca.value = "";
+            busca.dispatchEvent(new Event("input"));
+            busca.focus();
+        }
+
+    });
+
+    menu.appendChild(busca);
+    menu.appendChild(lista);
+
+    container.appendChild(trigger);
+    container.appendChild(menu);
+
+}
+
+
 // INICIALIZAR OS FILTROS
+
 function inicializarFiltrosDashboard() {
 
     Object.entries(configuracaoFiltrosAlunos).forEach(([tipo, config]) => {
@@ -804,6 +963,7 @@ function inicializarFiltrosDashboard() {
 
         select.innerHTML = "";
 
+        // CARREGAR OPÇÕES
         obterOpcoesFiltro(tipo).forEach(valor => {
 
             const option = document.createElement("option");
@@ -815,26 +975,28 @@ function inicializarFiltrosDashboard() {
 
         });
 
-        if (!select.dataset.eventoConfigurado) {
-
-            select.dataset.eventoConfigurado = "true";
-
-            select.addEventListener("change", () => {
-
-                filtrosInterativosAlunos[tipo] = Array.from(
-                    select.selectedOptions,
-                    option => option.value
-                );
-
-                atualizarResumoFiltrosAlunos();
-                atualizarGraficosFiltrados();
-
-            });
-
-        }
+        // CRIAR MENU PERSONALIZADO
+        criarMenuMultiselect(tipo, select);
 
     });
 
+    // FECHAR MENUS AO CLICAR FORA
+    if (!document.body.dataset.filtrosCliqueExterno) {
+
+        document.body.dataset.filtrosCliqueExterno = "true";
+
+        document.addEventListener("click", evento => {
+
+            if (!evento.target.closest(".filtro-multiselect")) {
+
+                document.querySelectorAll(".filtro-multiselect.aberto")
+                    .forEach(item => item.classList.remove("aberto"));
+
+            }
+
+        });
+
+    }
 
     const btnLimpar = document.getElementById("btnLimparFiltros");
 
@@ -852,6 +1014,7 @@ function inicializarFiltrosDashboard() {
     sincronizarControlesFiltros();
 
 }
+
 
 
 // ALTERNAR FILTRO PELOS GRÁFICOS E MAPA
