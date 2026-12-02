@@ -641,6 +641,8 @@ if (btnImportar) {
 
 let graficosDashboard = {};
 
+let atualizarGraficosFiltrados = null;
+
 // BASE E FILTROS INTERATIVOS DO DASHBOARD
 
 let alunosDashboard = [];
@@ -1465,7 +1467,7 @@ onHover: function(evento, elementos, grafico) {
         // ATUALIZAR TODOS OS GRÁFICOS COM A BASE FILTRADA
 
 
-function atualizarGraficosFiltrados() {
+atualizarGraficosFiltrados = function() {
 
     const alunosFiltrados = obterAlunosFiltrados();
 
@@ -1506,7 +1508,7 @@ criarGrafico(
     periodos.map(item => item[1]),
     "Registros"
 );
-}
+};
 
         // 1. Alunos por curso - Top 10
         const cursos = Object.entries(agrupar("CURSO"))
