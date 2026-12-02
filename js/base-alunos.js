@@ -810,6 +810,110 @@ function obterAlunosFiltrados() {
 }
 
 
+// ==========================================
+// EXPORTAR ALUNOS FILTRADOS PARA EXCEL
+// ==========================================
+
+function exportarAlunosExcel() {
+
+    if (!window.XLSX) {
+        alert("A biblioteca Excel não foi carregada. Atualize a página.");
+        return;
+    }
+
+    // Recuperar exatamente os registros filtrados no dashboard
+    const alunosFiltrados = obterAlunosFiltrados();
+
+    if (!alunosFiltrados.length) {
+        alert("Não existem registros para exportar com os filtros selecionados.");
+        return;
+    }
+
+    // Preparar dados para exportação
+    const dadosExportacao = alunosFiltrados.map(aluno => {
+
+        const registro = {};
+
+        Object.entries(aluno).forEach(([campo, valor]) => {
+
+            // Não exportar campos técnicos internos
+            if (campo.startsWith("_")) return;
+
+            registro[campo] = valor ?? "";
+
+        });
+
+        // Acrescentar a faixa etária calculada
+        registro["FAIXA ETÁRIA"] = identificarFaixaEtaria(aluno);
+
+        return registro;
+
+    });
+
+    // Criar planilha de alunos
+    const planilha = XLSX.utils.json_to_sheet(dadosExportacao);
+
+    // Ajustar largura das colunas
+    const colunas = Object.keys(dadosExportacao[0]);
+
+    planilha["!cols"] = colunas.map(coluna => ({
+        wch: Math.min(
+            Math.max(coluna.length + 5, 15),
+            40
+        )
+    }));
+
+    // Criar arquivo Excel
+    const arquivo = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+        arquivo,
+        planilha,
+        "Alunos filtrados"
+    );
+
+    // Criar aba com os filtros utilizados
+    const nomesFiltros = {
+        curso: "Curso",
+        situacao: "Situação acadêmica",
+        periodo: "Período letivo",
+        sexo: "Sexo",
+        faixaEtaria: "Faixa etária",
+        estado: "Estado"
+    };
+
+    const dadosFiltros = Object.entries(filtrosInterativosAlunos)
+        .map(([tipo, valores]) => ({
+            "Filtro": nomesFiltros[tipo],
+            "Valores selecionados": valores.length
+                ? valores.join("; ")
+                : "Todos"
+        }));
+
+    const planilhaFiltros = XLSX.utils.json_to_sheet(dadosFiltros);
+
+    XLSX.utils.book_append_sheet(
+        arquivo,
+        planilhaFiltros,
+        "Filtros aplicados"
+    );
+
+    // Nome do arquivo com data da exportação
+    const data = new Date().toLocaleDateString("pt-BR")
+        .replace(/\//g, "-");
+
+    const nomeArquivo = `Base_Alunos_Filtrada_${data}.xlsx`;
+
+    XLSX.writeFile(arquivo, nomeArquivo);
+
+    console.log(
+        `${alunosFiltrados.length} registros exportados para Excel.`
+    );
+
+}
+
+
+
 // OBTER OPÇÕES DISPONÍVEIS
 function obterOpcoesFiltro(tipo) {
 
