@@ -6601,3 +6601,32 @@ label[for="filtroMes"] {
     }
 }
 
+/* BOTÃO EXPORTAR EXCEL */
+
+.btn-exportar-excel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid #16834a;
+    border-radius: 9px;
+    background: #16834a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-exportar-excel:hover {
+    background: #116b3b;
+    border-color: #116b3b;
+    transform: translateY(-1px);
+}
+
+.btn-exportar-excel i {
+    font-size: 15px;
+}
+
