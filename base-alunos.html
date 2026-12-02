@@ -326,6 +326,87 @@
 
         <!-- GRÁFICOS -->
 
+        
+<!-- PAINEL DE FILTROS AVANÇADOS -->
+<div class="dashboard-filtros" id="painelFiltrosAlunos">
+
+    <div class="dashboard-filtros-cabecalho">
+        <div class="dashboard-filtros-titulo">
+            <div class="dashboard-filtros-icone">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+
+            <div>
+                <h3>Filtros de análise</h3>
+                <p>Personalize a visualização selecionando os critérios desejados.</p>
+            </div>
+        </div>
+
+        <button type="button" id="btnLimparFiltros" class="btn-limpar-filtros">
+            <i class="fa-solid fa-eraser"></i>
+            Limpar filtros
+        </button>
+    </div>
+
+    <div class="dashboard-filtros-grid">
+
+        <div class="filtro-grupo">
+            <label for="filtroCurso">Curso</label>
+            <select id="filtroCurso" multiple>
+            </select>
+            <small>Selecione um ou mais cursos</small>
+        </div>
+
+        <div class="filtro-grupo">
+            <label for="filtroSituacao">Situação acadêmica</label>
+            <select id="filtroSituacao" multiple>
+            </select>
+            <small>Selecione uma ou mais situações</small>
+        </div>
+
+        <div class="filtro-grupo">
+            <label for="filtroPeriodo">Período letivo</label>
+            <select id="filtroPeriodo" multiple>
+            </select>
+            <small>Selecione um ou mais períodos</small>
+        </div>
+
+        <div class="filtro-grupo">
+            <label for="filtroSexo">Sexo</label>
+            <select id="filtroSexo" multiple>
+            </select>
+            <small>Selecione uma ou mais opções</small>
+        </div>
+
+        <div class="filtro-grupo">
+            <label for="filtroFaixaEtaria">Faixa etária</label>
+            <select id="filtroFaixaEtaria" multiple>
+            </select>
+            <small>Selecione uma ou mais faixas</small>
+        </div>
+
+        <div class="filtro-grupo">
+            <label for="filtroEstado">Estado</label>
+            <select id="filtroEstado" multiple>
+            </select>
+            <small>Selecione uma ou mais UFs</small>
+        </div>
+
+    </div>
+
+    <div class="dashboard-filtros-rodape">
+        <span id="resumoFiltrosAlunos">
+            Nenhum filtro aplicado
+        </span>
+        <span id="totalRegistrosFiltrados">
+            Todos os registros
+        </span>
+    </div>
+
+</div>
+<!-- FIM DO PAINEL DE FILTROS -->
+
+
         <div class="dashboard-graficos">
 
             <div class="dashboard-grafico-card">
