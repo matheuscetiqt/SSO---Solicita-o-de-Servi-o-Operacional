@@ -1623,11 +1623,25 @@ function criarGrafico(id, tipo, labels, valores, titulo) {
                 label: titulo,
                 data: valores,
 
-                backgroundColor: graficoRosca
-                    ? cores
-                    : graficoCursos
-                        ? "#1769aa"
-                        : "#2697c8",
+              backgroundColor: graficoRosca
+    ? id === "graficoSexo"
+        ? labels.map(label => {
+            const sexo = normalizarCampo(label);
+
+            if (sexo === "F" || sexo === "FEMININO") {
+                return "#ec008c"; // Rosa feminino
+            }
+
+            if (sexo === "M" || sexo === "MASCULINO") {
+                return "#2697c8"; // Azul masculino
+            }
+
+            return "#64748b";
+        })
+        : cores
+    : graficoCursos
+        ? "#1769aa"
+        : "#2697c8",
 
                 borderRadius: graficoRosca ? 0 : 6,
                 borderWidth: graficoRosca ? 2 : 0,
