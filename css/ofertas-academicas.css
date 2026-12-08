@@ -1,0 +1,254 @@
+
+.ofertas-page {
+    padding: 24px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.ofertas-intro,
+.oferta-filtros-top,
+.tabela-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.ofertas-intro h2 {
+    margin: 0;
+    color: #172b4d;
+}
+
+.ofertas-intro p,
+.oferta-filtros-top p,
+.tabela-heading p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.oferta-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    background: #1769aa;
+    color: #fff;
+    font: 600 13px Poppins;
+    cursor: pointer;
+}
+
+.oferta-btn.secundario {
+    background: #eef3f8;
+    color: #24516f;
+}
+
+.oferta-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 22px 0 16px;
+    border-bottom: 1px solid #dce4ec;
+}
+
+.oferta-tab {
+    border: 0;
+    background: transparent;
+    padding: 12px 20px;
+    color: #64748b;
+    font: 500 14px Poppins;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+
+.oferta-tab.active {
+    color: #1769aa;
+    border-color: #1769aa;
+    font-weight: 600;
+}
+
+.oferta-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.oferta-kpi,
+.oferta-panel,
+.oferta-filtros {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 13px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(15,35,55,.045);
+}
+
+.oferta-kpi span,
+.oferta-kpi small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.oferta-kpi strong {
+    display: block;
+    font-size: 27px;
+    color: #173b59;
+    margin: 5px 0;
+}
+
+.oferta-filtros {
+    margin-bottom: 18px;
+}
+
+.oferta-filtros-top h3,
+.oferta-panel h3 {
+    margin: 0;
+    color: #173b59;
+    font-size: 15px;
+}
+
+.oferta-filtros-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.oferta-filtros-grid label {
+    font-size: 12px;
+    color: #526579;
+    font-weight: 600;
+}
+
+.oferta-filtros-grid input,
+.oferta-filtros-grid select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border: 1px solid #d5dee8;
+    border-radius: 8px;
+    background: #fff;
+    font: 13px Poppins;
+    color: #243b53;
+}
+
+.oferta-charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.chart-wrap {
+    height: 250px;
+    position: relative;
+    margin-top: 12px;
+}
+
+.tabela-panel {
+    padding: 0;
+    overflow: hidden;
+}
+
+.tabela-heading {
+    padding: 18px 20px;
+}
+
+.tabela-heading span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.tabela-scroll {
+    overflow: auto;
+    max-height: 620px;
+}
+
+.tabela-scroll table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 900px;
+}
+
+.tabela-scroll th {
+    position: sticky;
+    top: 0;
+    background: #f3f7fa;
+    color: #40566b;
+    text-align: left;
+    z-index: 1;
+}
+
+.tabela-scroll th,
+.tabela-scroll td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e8edf2;
+    white-space: nowrap;
+}
+
+.tabela-scroll td:first-child {
+    white-space: normal;
+    min-width: 240px;
+}
+
+.tabela-scroll tr:hover td {
+    background: #f8fbfd;
+}
+
+.oferta-pill {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #edf5fb;
+    color: #1769aa;
+    font-size: 11px;
+}
+
+.oferta-nota {
+    color: #64748b;
+    font-size: 12px;
+    margin: 14px 2px;
+}
+
+.oferta-nota i {
+    margin-right: 5px;
+    color: #1769aa;
+}
+
+@media(max-width:950px) {
+    .oferta-kpis {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .oferta-filtros-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .ofertas-page {
+        padding: 14px;
+    }
+
+    .ofertas-intro,
+    .oferta-filtros-top,
+    .tabela-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .oferta-charts {
+        grid-template-columns: 1fr;
+    }
+
+    .oferta-filtros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .oferta-tab {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
