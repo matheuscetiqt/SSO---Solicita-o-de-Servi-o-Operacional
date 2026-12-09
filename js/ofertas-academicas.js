@@ -177,12 +177,13 @@ function desenharGraficos(dados) {
             datasets: [{
                 data: Object.values(modalidades),
                 backgroundColor: [
-                    "#1769aa",
-                    "#e7a23b",
-                    "#38a38a",
-                    "#8b6cc1",
-                    "#d46b83"
-                ]
+    "#1769AA",
+    "#2697C8",
+    "#20A89A",
+    "#F0A12E",
+    "#E76570",
+    "#8264A8"
+]
             }]
         },
         options: {
@@ -201,7 +202,7 @@ function desenharGraficos(dados) {
             datasets: [{
                 label: aba === "pos" ? "Cursos por área" : "Cursos por duração",
                 data: Object.values(areas),
-                backgroundColor: "#2697c8",
+                backgroundColor: "#1769AA",
                 borderRadius: 6
             }]
         },
