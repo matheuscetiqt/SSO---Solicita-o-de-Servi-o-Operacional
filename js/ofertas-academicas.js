@@ -15,6 +15,20 @@ const $ = id => document.getElementById(id);
 const fmt = v =>
     v === "" || v === null || v === undefined ? "—" : String(v);
 
+
+function normalizarModalidade(valor) {
+    if (!valor) return valor;
+
+    const modalidade = String(valor).trim();
+
+    if (modalidade.toUpperCase() === "EAD") {
+        return "EaD";
+    }
+
+    return modalidade;
+}
+
+
 const unique = arr =>
     [...new Set(
         arr.filter(v => v !== "" && v !== null && v !== undefined).map(String)
@@ -60,7 +74,10 @@ function carregarFiltros() {
     const dados = dataAtual();
 
     preencherSelect("fArea", aba === "pos" ? dados.map(x => x.area) : []);
-    preencherSelect("fModalidade", dados.map(x => x.modalidade));
+    preencherSelect(
+    "fModalidade",
+    dados.map(x => normalizarModalidade(x.modalidade))
+);
     preencherSelect("fPeriodo", aba === "pos" ? dados.map(x => x.oferta) : []);
 
     $("fArea").parentElement.style.display = aba === "pos" ? "" : "none";
@@ -76,7 +93,7 @@ function filtrados() {
     return dataAtual().filter(x =>
         (!q || x.curso.toLocaleLowerCase("pt-BR").includes(q)) &&
         (!area || x.area === area) &&
-        (!mod || x.modalidade === mod) &&
+        (!mod || normalizarModalidade(x.modalidade) === mod) &&
         (!per || x.oferta === per)
     );
 }
@@ -89,7 +106,9 @@ function atualizar() {
         : unique(dados.map(x => x.area).filter(Boolean));
 
     $("kpiTotal").textContent = dados.length;
-    $("kpiModalidades").textContent = unique(dados.map(x => x.modalidade)).length;
+    $("kpiModalidades").textContent = unique(
+    dados.map(x => normalizarModalidade(x.modalidade))
+).length;
     $("kpiAreas").textContent = aba === "pos" ? areas.length : "—";
     $("kpiPeriodos").textContent = aba === "pos"
         ? unique(dados.map(x => x.oferta)).length
@@ -134,8 +153,8 @@ function atualizar() {
     $("tbodyOfertas").innerHTML = dados.map(x =>
         "<tr>" + cols.map(c => `
             <td>${
-                c[1] === "modalidade"
-                    ? `<span class="oferta-pill">${escapeHtml(fmt(x[c[1]]))}</span>`
+               c[1] === "modalidade"
+    ? `<span class="oferta-pill">${escapeHtml(normalizarModalidade(x[c[1]]))}</span>`
                     : escapeHtml(
                         c[1] === "inicioAulas" || c[1] === "terminoAulas"
                             ? formatarData(x[c[1]])
@@ -160,8 +179,9 @@ function formatarData(v) {
 
 
 function desenharGraficos(dados) {
-    const modalidades = contar(dados.map(x => x.modalidade));
-
+    const modalidades = contar(
+    dados.map(x => normalizarModalidade(x.modalidade))
+);
     const areas = contar(
         aba === "pos"
             ? dados.map(x => x.area)
@@ -514,7 +534,7 @@ $("btnExportar").addEventListener("click", () => {
                 "Curso": x.curso,
                 "Área": x.area,
                 "Oferta": x.oferta,
-                "Modalidade": x.modalidade,
+                "Modalidade": normalizarModalidade(x.modalidade),
                 "Carga horária": x.cargaHoraria,
                 "Carga síncrona": x.sincrona,
                 "Carga assíncrona": x.assincrona,
