@@ -3956,11 +3956,21 @@ label[for="filtroMes"] {
     margin-top: 12px;
 }
 
+
 /* Botão Sair */
 .layout > .sidebar .sidebar-footer {
     flex-shrink: 0;
-    margin-top: 14px;
+    margin-top: auto;
+    padding-top: 24px;
+    padding-bottom: 4px;
 }
+
+.layout > .sidebar .btn-sair {
+    width: 100%;
+    padding: 12px;
+    font-size: 13px;
+}
+
 
 .layout > .sidebar .btn-sair {
     width: 100%;
