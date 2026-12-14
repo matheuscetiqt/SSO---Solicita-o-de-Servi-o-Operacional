@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Precificação e Descontos | CPE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/precificacao-descontos.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<div class="logo">
+    <img src="Logosenai.png" alt="SENAI CETIQT" class="logo-senai-sidebar">
+
+    <div class="identificacao-cpe">
+        <h2>CPE</h2>
+        <p>Coordenação de Pós-Graduação e Extensão</p>
+    </div>
+</div>
+
+<nav>
+
+<div class="menu-secao">
+    <span class="menu-secao-titulo">
+        SSO — Solicitações de Serviços Operacionais
+    </span>
+</div>
+
+<a href="dashboard.html">
+    <i class="fa-solid fa-house"></i>Dashboard
+</a>
+
+<a href="nova-solicitacao.html">
+    <i class="fa-solid fa-plus"></i>Nova Solicitação
+</a>
+
+<a href="minhas-solicitacoes.html">
+    <i class="fa-solid fa-list"></i>Minhas Solicitações
+</a>
+
+<a href="indicadores.html">
+    <i class="fa-solid fa-chart-column"></i>Indicadores
+</a>
+
+<a href="configuracoes.html">
+    <i class="fa-solid fa-gear"></i>Configurações
+</a>
+
+<div class="menu-secao menu-secao-sc">
+    <span class="menu-secao-titulo">Controle de Dados de SC</span>
+</div>
+
+<a href="controle-sc.html">
+    <i class="fa-solid fa-cart-shopping"></i>Acessar Controle de SC
+</a>
+
+<a href="indicadores-controle-sc.html">
+    <i class="fa-solid fa-chart-line"></i>Indicadores de SC
+</a>
+
+<div class="menu-secao menu-secao-sc">
+    <span class="menu-secao-titulo">Automações</span>
+</div>
+
+<a href="automacoes.html">
+    <i class="fa-solid fa-wand-magic-sparkles"></i>Central de Automações
+</a>
+
+<div class="menu-secao menu-secao-sc">
+    <span class="menu-secao-titulo">Gestão Acadêmica</span>
+</div>
+
+<a href="base-alunos.html">
+    <i class="fa-solid fa-graduation-cap"></i>Base de Alunos
+</a>
+
+<a href="ofertas-academicas.html">
+    <i class="fa-solid fa-book-open"></i>Ofertas Acadêmicas
+</a>
+
+<a href="precificacao-descontos.html" class="active">
+    <i class="fa-solid fa-tags"></i>Precificação e Descontos
+</a>
+
+</nav>
+
+<div class="sidebar-footer">
+    <button type="button" id="btnSair" class="btn-sair">
+        <i class="fa-solid fa-right-from-bracket"></i>Sair
+    </button>
+</div>
+
+</aside>
+
+<main>
+
+<header>
+
+<div>
+    <h1>Precificação e Descontos</h1>
+    <span>Consulta de valores, condições comerciais e histórico por curso.</span>
+</div>
+
+<div class="user">
+    <span id="usuarioLogado"></span>
+</div>
+
+</header>
+
+<section class="prec-page">
+
+<div class="prec-hero">
+
+<div>
+    <span class="prec-eyebrow">GESTÃO DE CURSOS</span>
+
+    <h2>Histórico de precificação</h2>
+
+    <p>
+        Consulte valores cheios, descontos e parcelamentos por curso e ano.
+    </p>
+</div>
+
+<div class="prec-hero-icon">
+    <i class="fa-solid fa-tags"></i>
+</div>
+
+</div>
+
+<div class="prec-year-focus" id="destaqueAno">
+
+<div>
+    <span>ANO EM DESTAQUE</span>
+    <strong>2027</strong>
+</div>
+
+<p>
+    O ano de 2027 está realçado nas consultas para facilitar a análise e a comparação histórica.
+</p>
+
+</div>
+
+<div class="prec-kpis">
+
+<article>
+    <span>Cursos cadastrados</span>
+    <strong id="kpiCursos">—</strong>
+    <small>Conforme a planilha de referência</small>
+</article>
+
+<article>
+    <span>Áreas</span>
+    <strong id="kpiAreas">—</strong>
+    <small>Grupos de cursos</small>
+</article>
+
+<article>
+    <span>Ofertas excluídas</span>
+    <strong id="kpiExcluidos">—</strong>
+    <small>Mantidas para consulta histórica</small>
+</article>
+
+</div>
+
+<div class="prec-filtros">
+
+<div class="prec-filtros-head">
+
+<div>
+    <h3>Filtros de consulta</h3>
+    <p>Selecione o ano, a área ou pesquise um curso.</p>
+</div>
+
+<button id="btnLimpar" class="prec-btn prec-btn-light">
+    Limpar filtros
+</button>
+
+</div>
+
+<div class="prec-filtros-grid">
+
+<label>
+    Pesquisar curso
+    <input type="search" id="fBusca" placeholder="Digite o nome do curso">
+</label>
+
+<label>
+    Área
+    <select id="fArea">
+        <option value="">Todas as áreas</option>
+    </select>
+</label>
+
+<label>
+    Ano
+    <select id="fAno">
+        <option value="2027">2027 — Destaque</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+        <option value="2028">2028</option>
+    </select>
+</label>
+
+<label>
+    Status
+    <select id="fStatus">
+        <option value="ativos">Ofertas vigentes / não excluídas</option>
+        <option value="todos">Todas as ofertas</option>
+        <option value="excluidos">Somente excluídas</option>
+    </select>
+</label>
+
+</div>
+</div>
+
+<div class="prec-results-head">
+
+<div>
+    <h3 id="tituloResultados">Preços e descontos — 2027</h3>
+    <p id="subtituloResultados">
+        Valores conforme a planilha de referência.
+    </p>
+</div>
+
+<div class="prec-actions">
+
+<span id="contadorResultados"></span>
+
+<button id="btnExportar" class="prec-btn">
+    <i class="fa-solid fa-file-excel"></i>
+    Exportar consulta
+</button>
+
+</div>
+</div>
+
+<div id="listaCursos" class="prec-cursos">
+
+<div class="prec-loading">
+    Carregando dados...
+</div>
+
+</div>
+
+<p class="prec-nota">
+    <i class="fa-solid fa-circle-info"></i>
+    Os dados foram transpostos da planilha de referência.
+    Traços e campos sem valor permanecem sem preço informado.
+    Ofertas identificadas como excluídas são mantidas apenas para histórico.
+</p>
+
+</section>
+
+</main>
+</div>
+
+<script type="module" src="js/precificacao-descontos.js"></script>
+
+</body>
+</html>
