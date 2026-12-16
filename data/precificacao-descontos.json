@@ -1,0 +1,1100 @@
+{
+  "source": "Precificação e Descontos - 2026 - 30.10.26",
+  "years": [2024, 2025, 2026, 2027, 2028],
+  "highlightYear": 2027,
+  "installments": 24,
+  "courses": [
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "DESIGN DE PRODUTO DE MODA",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 10759.5,
+          "fullInstallment": 448.3125,
+          "discounts": {
+            "general": {"percent": 0.1078, "price": 9599.76, "installment": 399.99},
+            "abit": {"percent": 0.2952, "price": 7583.76, "installment": 315.99},
+            "blackFriday": {"percent": 0.3, "price": 7531.65, "installment": 313.81875}
+          }
+        },
+        "2025": {
+          "fullPrice": 11463.1713,
+          "fullInstallment": 477.6321375,
+          "discounts": {
+            "general": {"percent": 0.3742, "price": 7173.65259954, "installment": 298.9021916475},
+            "abit": {"percent": 0.45, "price": 6304.744215, "installment": 262.697675625},
+            "blackFriday": {"percent": 0.5, "price": 5731.58565, "installment": 238.81606875}
+          }
+        },
+        "2026": {
+          "fullPrice": 11463.1713,
+          "fullInstallment": 477.6321375,
+          "discounts": {
+            "general": {"percent": 0.3742, "price": 7173.65259954, "installment": 298.9021916475},
+            "abit": {"percent": 0.45, "price": 6304.744215, "installment": 262.697675625},
+            "blackFriday": {"percent": 0.5, "price": 5731.58565, "installment": 238.81606875}
+          }
+        },
+        "2027": {
+          "fullPrice": 11463.1713,
+          "fullInstallment": 477.6321375,
+          "discounts": {
+            "general": {"percent": 0.3742, "price": 7173.65259954, "installment": 298.9021916475},
+            "abit": {"percent": 0.45, "price": 6304.744215, "installment": 262.697675625},
+            "blackFriday": {"percent": 0.7, "price": 3438.95139, "installment": 143.28964125}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "ALFAIATARIA INDUSTRIAL",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 13981.13,
+          "fullInstallment": 582.5470833333333,
+          "discounts": {
+            "general": {"percent": 0.1, "price": 12583.017, "installment": 524.292375},
+            "abit": {"percent": 0.2, "price": 11184.904, "installment": 466.03766666666667},
+            "blackFriday": {"percent": 0.3, "price": 9786.79, "installment": 407.7829166666667}
+          }
+        },
+        "2025": {
+          "fullPrice": 14895.495902,
+          "fullInstallment": 620.6456625833333,
+          "discounts": {
+            "general": {"percent": 0.196, "price": 11975.978705208, "installment": 498.999112717},
+            "abit": {"percent": 0.23, "price": 11469.53184454, "installment": 477.89716018916664},
+            "blackFriday": {"percent": 0.4, "price": 8937.2975412, "installment": 372.38739755}
+          }
+        },
+        "2026": {
+          "fullPrice": 14895.495902,
+          "fullInstallment": 620.6456625833333,
+          "discounts": {
+            "general": {"percent": 0.196, "price": 11975.978705208, "installment": 498.999112717},
+            "abit": {"percent": 0.23, "price": 11469.53184454, "installment": 477.89716018916664},
+            "blackFriday": {"percent": 0.7, "price": 4468.6487706, "installment": 186.193698775}
+          }
+        },
+        "2027": {
+          "fullPrice": 14895.495902,
+          "fullInstallment": 620.6456625833333,
+          "discounts": {
+            "general": {"percent": 0.2757, "price": 10788.807681818598, "installment": 449.53365340910824},
+            "abit": {"percent": 0.35, "price": 9682.0723363, "installment": 403.4196806791667},
+            "blackFriday": {"percent": 0.7, "price": 4468.6487706, "installment": 186.193698775}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "DESIGN DE ESTAMPA",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 13981.13,
+          "fullInstallment": 582.5470833333333,
+          "discounts": {
+            "general": {"percent": 0.14187, "price": 11759.53, "installment": 489.9804166666667},
+            "abit": {"percent": 0.2001, "price": 11181.51, "installment": 465.89625},
+            "blackFriday": {"percent": 0.3, "price": 9786.79, "installment": 407.7829166666667}
+          }
+        },
+        "2025": {
+          "fullPrice": 14895.495902,
+          "fullInstallment": 620.6456625833333,
+          "discounts": {
+            "general": {"percent": 0.196, "price": 11975.978705208, "installment": 498.999112717},
+            "abit": {"percent": 0.23, "price": 11469.53184454, "installment": 477.89716018916664},
+            "blackFriday": {"percent": 0.5, "price": 7447.747951, "installment": 310.32283129166666}
+          }
+        },
+        "2026": {
+          "fullPrice": 14895.495902,
+          "fullInstallment": 620.6456625833333,
+          "discounts": {
+            "general": {"percent": 0.196, "price": 11975.978705208, "installment": 498.999112717},
+            "abit": {"percent": 0.23, "price": 11469.53184454, "installment": 477.89716018916664},
+            "blackFriday": {"percent": 0.7, "price": 4468.6487706, "installment": 186.193698775}
+          }
+        },
+        "2027": {
+          "fullPrice": 14895.495902,
+          "fullInstallment": 620.6456625833333,
+          "discounts": {
+            "general": {"percent": 0.2757, "price": 10788.807681818598, "installment": 449.53365340910824},
+            "abit": {"percent": 0.35, "price": 9682.0723363, "installment": 403.4196806791667},
+            "blackFriday": {"percent": 0.7, "price": 4468.6487706, "installment": 186.193698775}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "MODA PRAIA E ESPORTIVA",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 12568.89,
+          "fullInstallment": 523.70375,
+          "discounts": {
+            "general": {"percent": 0.2364, "price": 9599.76, "installment": 399.99},
+            "abit": {"percent": 0.2993, "price": 8807.76, "installment": 366.99},
+            "blackFriday": {"percent": 0.3, "price": 8798.22, "installment": 366.5925}
+          }
+        },
+        "2025": {
+          "fullPrice": 13390.895406,
+          "fullInstallment": 557.95397525,
+          "discounts": {
+            "general": {"percent": 0.4641, "price": 7176.180848075401, "installment": 299.00753533647503},
+            "abit": {"percent": 0.5, "price": 6695.447703, "installment": 278.976987625},
+            "blackFriday": {"percent": 0.5, "price": 6695.447703, "installment": 278.976987625}
+          }
+        },
+        "2026": {
+          "fullPrice": 13390.895406,
+          "fullInstallment": 557.95397525,
+          "discounts": {
+            "general": {"percent": 0.4641, "price": 7176.180848075401, "installment": 299.00753533647503},
+            "abit": {"percent": 0.5, "price": 6695.447703, "installment": 278.976987625},
+            "blackFriday": {"percent": 0.5, "price": 6695.447703, "installment": 278.976987625}
+          }
+        },
+        "2027": {
+          "fullPrice": 13390.895406,
+          "fullInstallment": 557.95397525,
+          "discounts": {
+            "general": {"percent": 0.4175, "price": 7800.196573995, "installment": 325.008190583125},
+            "abit": {"percent": 0.4641, "price": 7176.180848075401, "installment": 299.00753533647503},
+            "blackFriday": {"percent": 0.7, "price": 4017.2686218, "installment": 167.386192575}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "GESTÃO ESTRATÉGICA DE PRODUTO E INOVAÇÃO",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 14396.8,
+          "fullInstallment": 599.8666666666667,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 10797.6, "installment": 449.9},
+            "abit": {"percent": 0.35, "price": 9357.92, "installment": 389.91333333333336},
+            "blackFriday": {"percent": 0.5, "price": 7198.4, "installment": 299.93333333333334}
+          }
+        },
+        "2027": {
+          "fullPrice": 14396.8,
+          "fullInstallment": 599.8666666666667,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 10797.6, "installment": 449.9},
+            "abit": {"percent": 0.35, "price": 9357.92, "installment": 389.91333333333336},
+            "blackFriday": {"percent": 0.5, "price": 7198.4, "installment": 299.93333333333334}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "MBI - CONFECÇÃO INTELLIGENTE",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 22080,
+          "fullInstallment": 920,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 16560, "installment": 690},
+            "abit": {"percent": 0.35, "price": 14352, "installment": 598},
+            "blackFriday": {"percent": 0.6, "price": 8832, "installment": 368}
+          }
+        },
+        "2027": {
+          "fullPrice": 22080,
+          "fullInstallment": 920,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 16560, "installment": 690},
+            "abit": {"percent": 0.35, "price": 14352, "installment": 598},
+            "blackFriday": {"percent": 0.6, "price": 8832, "installment": 368}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "INTELIGÊNCIA DE MERCADO - NOVO",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2027": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+        {
+      "area": "MODA / TÊXTIL / CONFECÇÃO",
+      "course": "MODA 4.0 - FASHION INTELLIGENCE - OFERTA EXCLUÍDA",
+      "excluded": true,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 18560,
+          "fullInstallment": 773.3333333333334,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 13920, "installment": 580},
+            "abit": {"percent": 0.35, "price": 12064, "installment": 502.6666666666667},
+            "blackFriday": {"percent": 0.5, "price": 9280, "installment": 386.6666666666667}
+          }
+        },
+        "2027": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "SEGURANÇA DE PROCESSOS",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 28292.72,
+          "fullInstallment": 1178.8633333333335,
+          "discounts": {
+            "general": {"percent": 0.3, "price": 19804.904, "installment": 825.2043333333332},
+            "abit": {"percent": 0.35, "price": 18390.268, "installment": 766.2611666666667},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 29990.2832,
+          "fullInstallment": 1249.5951333333335,
+          "discounts": {
+            "general": {"percent": 0.3, "price": 20993.19824, "installment": 874.7165933333334},
+            "abit": {"percent": 0.35, "price": 19493.684080000003, "installment": 812.2368366666668},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 29990.2832,
+          "fullInstallment": 1249.5951333333335,
+          "discounts": {
+            "general": {"percent": 0.3, "price": 20993.19824, "installment": 874.7165933333334},
+            "abit": {"percent": 0.35, "price": 19493.684080000003, "installment": 812.2368366666668},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2027": {
+          "fullPrice": 29990.2832,
+          "fullInstallment": 1249.5951333333335,
+          "discounts": {
+            "general": {"percent": 0.3, "price": 20993.19824, "installment": 874.7165933333334},
+            "abit": {"percent": 0.35, "price": 19493.684080000003, "installment": 812.2368366666668},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "ECONOMIA CIRCULAR",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 17986.08,
+          "fullInstallment": 749.4200000000001,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 10799.76, "installment": 449.99},
+            "abit": {"percent": 0.45, "price": 9892.344000000001, "installment": 412.18100000000004},
+            "blackFriday": {"percent": 0.5, "price": 8993.04, "installment": 374.71000000000004}
+          }
+        },
+        "2025": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.52012, "price": 7176.101526, "installment": 299.00423025000003},
+            "abit": {"percent": 0.55, "price": 6729.277499999999, "installment": 280.38656249999997},
+            "blackFriday": {"percent": 0.6, "price": 5981.580000000001, "installment": 249.23250000000004}
+          }
+        },
+        "2026": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.52012, "price": 7176.101526, "installment": 299.00423025000003},
+            "abit": {"percent": 0.55, "price": 6729.277499999999, "installment": 280.38656249999997},
+            "blackFriday": {"percent": 0.6, "price": 5981.580000000001, "installment": 249.23250000000004}
+          }
+        },
+        "2027": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.4703, "price": 7921.107315000001, "installment": 330.046138125},
+            "abit": {"percent": 0.5186, "price": 7198.831530000001, "installment": 299.95131375000005},
+            "blackFriday": {"percent": 0.7, "price": 4486.185000000001, "installment": 186.92437500000005}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "PRODUÇÃO INDUSTRIAL INTELIGENTE",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 14310,
+          "fullInstallment": 596.25,
+          "discounts": {
+            "general": {"percent": 0.1, "price": 12879, "installment": 536.625},
+            "abit": {"percent": 0.2, "price": 11448, "installment": 477},
+            "blackFriday": {"percent": 0.5, "price": 7155, "installment": 298.125}
+          }
+        },
+        "2025": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.5201, "price": 7176.400605, "installment": 299.016691875},
+            "abit": {"percent": 0.55, "price": 6729.277499999999, "installment": 280.38656249999997},
+            "blackFriday": {"percent": 0.6, "price": 5981.580000000001, "installment": 249.23250000000004}
+          }
+        },
+        "2026": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.5201, "price": 7176.400605, "installment": 299.016691875},
+            "abit": {"percent": 0.55, "price": 6729.277499999999, "installment": 280.38656249999997},
+            "blackFriday": {"percent": 0.6, "price": 5981.580000000001, "installment": 249.23250000000004}
+          }
+        },
+        "2027": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.4703, "price": 7921.107315000001, "installment": 330.046138125},
+            "abit": {"percent": 0.5186, "price": 7198.831530000001, "installment": 299.95131375000005},
+            "blackFriday": {"percent": 0.7, "price": 4486.185000000001, "installment": 186.92437500000005}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "ENGENHARIA E INOVAÇÃO EM MATERIAIS AVANÇADOS",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 15216,
+          "fullInstallment": 634,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 11412, "installment": 475.5},
+            "abit": {"percent": 0.35, "price": 9890.4, "installment": 412.09999999999997},
+            "blackFriday": {"percent": 0.5, "price": 7608, "installment": 317}
+          }
+        },
+        "2027": {
+          "fullPrice": 15216,
+          "fullInstallment": 634,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 11412, "installment": 475.5},
+            "abit": {"percent": 0.35, "price": 9890.4, "installment": 412.09999999999997},
+            "blackFriday": {"percent": 0.5, "price": 7608, "installment": 317}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "ALTA PERFORMANCE COMPOSITOS - OFERTA EXCLUÍDA",
+      "excluded": true,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 17584,
+          "fullInstallment": 732.6666666666666,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 13188, "installment": 549.5},
+            "abit": {"percent": 0.35, "price": 11429.6, "installment": 476.23333333333335},
+            "blackFriday": {"percent": 0.5, "price": 8792, "installment": 366.3333333333333}
+          }
+        },
+        "2027": {
+          "fullPrice": 17584,
+          "fullInstallment": 732.6666666666666,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 13188, "installment": 549.5},
+            "abit": {"percent": 0.35, "price": 11429.6, "installment": 476.23333333333335},
+            "blackFriday": {"percent": 0.5, "price": 8792, "installment": 366.3333333333333}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "CONTROLE E INSTRUMENTAÇÃO",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 16320,
+          "fullInstallment": 680,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 12240, "installment": 510},
+            "abit": {"percent": 0.35, "price": 10608, "installment": 442},
+            "blackFriday": {"percent": 0.5, "price": 8160, "installment": 340}
+          }
+        },
+        "2027": {
+          "fullPrice": 16320,
+          "fullInstallment": 680,
+          "discounts": {
+            "general": {"percent": 0.25, "price": 12240, "installment": 510},
+            "abit": {"percent": 0.35, "price": 10608, "installment": 442},
+            "blackFriday": {"percent": 0.7, "price": 4896.000000000001, "installment": 204.00000000000003}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+        {
+      "area": "ENGENHARIA",
+      "course": "MODELAGEM E SIMULAÇÃO - NOVO",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2027": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.4455, "price": 8291.965275, "installment": 345.498553125},
+            "abit": {"percent": 0.52, "price": 7177.896, "installment": 299.079},
+            "blackFriday": {"percent": 0.7, "price": 4486.185000000001, "installment": 186.92437500000005}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "ENGENHARIA",
+      "course": "CADEIA DE SUPRIMENTOS - NOVO",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": 0, "installment": 0},
+            "abit": {"percent": null, "price": 0, "installment": 0},
+            "blackFriday": {"percent": null, "price": 0, "installment": 0}
+          }
+        },
+        "2025": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2027": {
+          "fullPrice": 14953.95,
+          "fullInstallment": 623.0812500000001,
+          "discounts": {
+            "general": {"percent": 0.4455, "price": 8291.965275, "installment": 345.498553125},
+            "abit": {"percent": 0.52, "price": 7177.896, "installment": 299.079},
+            "blackFriday": {"percent": 0.7, "price": 4486.185000000001, "installment": 186.92437500000005}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "EDUCAÇÃO",
+      "course": "DOCÊNCIA",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 7698.24,
+          "fullInstallment": 320.76,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 4619.04, "installment": 192.46},
+            "abit": {"percent": 0.5, "price": 3849.12, "installment": 160.38},
+            "blackFriday": {"percent": 0.5, "price": 3849.12, "installment": 160.38}
+          }
+        },
+        "2025": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666}
+          }
+        },
+        "2026": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666}
+          }
+        },
+        "2027": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.7, "price": 2580.0000000000005, "installment": 107.50000000000001}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "EDUCAÇÃO",
+      "course": "COORDENAÇÃO",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666}
+          }
+        },
+        "2027": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.7, "price": 2580.0000000000005, "installment": 107.50000000000001}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "EDUCAÇÃO",
+      "course": "CURRÍCULOS",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666}
+          }
+        },
+        "2027": {
+          "fullPrice": 8600,
+          "fullInstallment": 358.3333333333333,
+          "discounts": {
+            "general": {"percent": 0.4, "price": 5160, "installment": 215},
+            "abit": {"percent": 0.5, "price": 4300, "installment": 179.16666666666666},
+            "blackFriday": {"percent": 0.7, "price": 2580.0000000000005, "installment": 107.50000000000001}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MBI MOVER",
+      "course": "AUTOMOTIVA 4.0",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 35714.29,
+          "fullInstallment": 1488.0954166666668,
+          "discounts": {
+            "general": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "abit": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "blackFriday": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668}
+          }
+        },
+        "2025": {
+          "fullPrice": 35714.29,
+          "fullInstallment": 1488.0954166666668,
+          "discounts": {
+            "general": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "abit": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "blackFriday": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668}
+          }
+        },
+        "2026": {
+          "fullPrice": 35714.29,
+          "fullInstallment": 1488.0954166666668,
+          "discounts": {
+            "general": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "abit": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "blackFriday": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668}
+          }
+        },
+        "2027": {
+          "fullPrice": 35714.29,
+          "fullInstallment": 1488.0954166666668,
+          "discounts": {
+            "general": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "abit": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "blackFriday": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    },
+    {
+      "area": "MBI MOVER",
+      "course": "SUSTENTABILIDADE",
+      "excluded": false,
+      "years": {
+        "2024": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2025": {
+          "fullPrice": 0,
+          "fullInstallment": 0,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        },
+        "2026": {
+          "fullPrice": 35714.29,
+          "fullInstallment": 1488.0954166666668,
+          "discounts": {
+            "general": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "abit": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "blackFriday": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668}
+          }
+        },
+        "2027": {
+          "fullPrice": 35714.29,
+          "fullInstallment": 1488.0954166666668,
+          "discounts": {
+            "general": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "abit": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668},
+            "blackFriday": {"percent": 0, "price": 35714.29, "installment": 1488.0954166666668}
+          }
+        },
+        "2028": {
+          "fullPrice": null,
+          "fullInstallment": null,
+          "discounts": {
+            "general": {"percent": null, "price": null, "installment": null},
+            "abit": {"percent": null, "price": null, "installment": null},
+            "blackFriday": {"percent": null, "price": null, "installment": null}
+          }
+        }
+      }
+    }
+  ]
+}
